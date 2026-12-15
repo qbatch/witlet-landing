@@ -11,6 +11,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
 import './styles/sections.css';
+import './styles/guides.css';
 
 import { initAccordion } from './components/accordion.js';
 import { qs, qsa } from './lib/dom.js';
