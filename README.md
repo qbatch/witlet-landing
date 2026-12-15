@@ -32,7 +32,7 @@ witlet-landing/
 │   ├── favicon.png           # Witlet mark, 64 px (from the Mac app's Branding/witlet)
 │   ├── apple-touch-icon.png  # Witlet app icon tile, 180 px
 │   ├── witlet-mark.png       # header and footer logo, 128 px
-│   └── og-image.txt          # replace with og-image.png (1200×630) before launch
+│   └── og-image.png          # share image, 1200×630 (scripts/og)
 └── src/
     ├── main.js               # boot: styles, header, FAQ, reveals, lazy scene registry
     ├── config.js             # name, prices, requirements, links, site URL
@@ -91,6 +91,45 @@ dependencies of `vite.config.js`). Copy rules: plain, warm English; no
 "LLM / tokens / quantization / parameters / GPU / inference / VRAM"; describe
 outcomes, not specs; no testimonials, ratings, user counts, press logos or
 benchmark numbers; say "other apps", not competitor names; no Apple logos.
+
+## Guide pages, languages and search files
+
+`src/guides/` builds one page per model, Mac memory size, built-in assistant, document type
+and feature, in every language in `src/guides/locales/`, plus a directory (`/guides/`) and a
+landing page per language (`/de/`, `/es/`, …). English pages have no prefix. They are written
+into `dist/` after Vite's build by the `witlet-guides` plugin in `vite.config.js`, and served
+on request by `npm run dev`.
+
+| What | Where |
+| --- | --- |
+| Model facts (sizes, licences, specs, starred picks) | `src/guides/models.json`, copied from the Mac app's catalog |
+| Limits, file types, the memory-fit formula | `src/guides/facts.js` (mirrors `ModelFootprint`, `MacProfile` and `ModelFit` in the app) |
+| Words, per language | `src/guides/locales/<code>.js`: same keys in every file, `en.js` is the source |
+| Page structure, links, tables | `src/guides/pages.js` |
+| `<head>`, hreflang, structured data, header and footer | `src/guides/layout.js` |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | `src/guides/site-files.js` |
+| Share image (`public/og-image.png`, 1200×630) | `scripts/og/og-image.html`, rendered by `node scripts/og/render.mjs` |
+
+Rules for these pages:
+
+- **Only what the live app does.** Pages describe the version on the Mac App Store. When a
+  release goes live, check `docs/CHANGELOG.md` in the app repo and add or change pages then,
+  not before.
+- **Model facts are never typed by hand.** After the app's catalog changes, run
+  `npm run models -- <path to the app's Resources/catalog.json> <YYYY-MM-DD>` and rebuild. Pages
+  show that date as "Facts checked".
+- **Fit ratings** use the app's memory formula for a typical Mac of each size, and every page
+  says the app measures the real Mac. If the formula changes in the app, change `facts.js`.
+- **Languages** use the app's own interface words (`Localizable.xcstrings`). A new language
+  is a new file in `locales/` and a line in `locales/index.js`. These pages name models and use
+  some technical words on purpose; the plain-language rules below still apply to the home page.
+- **Check before every push:** `npm run build && npm run check:site`. It reads every built page
+  for missing or over-long titles and descriptions, more than one `<h1>`, broken links, unfilled
+  `{slots}`, invalid structured data, hreflang pairs that don't link back, duplicate titles and
+  names, and a sitemap or `llms.txt` that misses a page.
+
+`/<indexNowKey>.txt` (the key is in `src/config.js`, and is public on purpose) lets Bing,
+Yandex and Naver accept URL submissions for this site through IndexNow.
 
 ## Waitlist endpoint
 
@@ -200,7 +239,6 @@ off-screen. Each scene has an `sr-only` text description; illustrations are
 
 - [ ] Mac App Store URL → `config.appStore` (the download section tells people to search until this is set).
 - [ ] Support email → `config.supportEmail` (the support page shows it when set).
-- [ ] Create `public/og-image.png` (1200×630) and delete `public/og-image.txt`.
 - [ ] Have the privacy policy and terms reviewed before the App Store submission.
 - [ ] Review the illustrative numbers: hero gauges (16 GB, 212 GB free) and the model sizes in the hero and journey ("About 2/3/4 GB"). The demo's memory split in `src/data/demo.js` is shared with the Mac app and must stay in lockstep with it.
 - [ ] Run Lighthouse (target 95+ for Performance, Accessibility, SEO) and a VoiceOver pass.

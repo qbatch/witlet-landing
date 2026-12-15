@@ -4,6 +4,21 @@ import { content } from '../content.js';
 import { esc } from '../lib/dom.js';
 import { icon, logoMark } from './icons.js';
 import { isCurrent, isHome, pageHref } from './site.js';
+import { alternateLinks, softwareApplication } from '../guides/layout.js';
+import { locales, pathFor } from '../guides/pages.js';
+
+/** The home page exists in every guide language: "/" in English, "/de/" in German, and so on. */
+function homeExtras() {
+  const alternates = locales.map((locale) => ({
+    code: locale.code,
+    tag: locale.tag,
+    url: `${config.siteUrl}${pathFor(locale, 'home')}`,
+  }));
+  const data = JSON.stringify(softwareApplication()).replaceAll('<', '\\u003c');
+  return `
+    ${alternateLinks(alternates)}
+    <script type="application/ld+json">${data}</script>`;
+}
 
 export function head(pageKey) {
   const page = pageKey ? content.pages[pageKey] : null;
@@ -31,7 +46,7 @@ export function head(pageKey) {
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${esc(image)}" />
-    <meta name="twitter:image:alt" content="${esc(meta.ogImageAlt)}" />`;
+    <meta name="twitter:image:alt" content="${esc(meta.ogImageAlt)}" />${page ? '' : homeExtras()}`;
 }
 
 export function skipLink() {

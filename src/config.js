@@ -37,7 +37,14 @@ export const config = {
    */
   supportEmail: '',
 
+  /**
+   * IndexNow key (indexnow.org). Not a secret: the build publishes it at /<key>.txt so Bing,
+   * Yandex and Naver can check that URL submissions come from this site.
+   */
+  indexNowKey: '60fabed6e9d9d409ce891ee10da8faf5',
+
   links: {
+    guides: '/guides/',
     privacy: '/privacy.html',
     terms: '/terms.html',
     support: '/support.html',

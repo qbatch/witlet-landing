@@ -27,8 +27,8 @@ export const jobs = [
 
 export const content = {
   meta: {
-    title: `${name} — Private AI that just works on your Mac`,
-    description: `${name} checks your Mac, shows which AI models fit the job you want, and sets one up. Chat offline, or ask from any app. No account. Documents, pictures and dictation stay on your Mac.`,
+    title: `Private AI chat for Mac that works offline — ${name}`,
+    description: `${name} checks your Mac, shows which AI models fit the job you want, and sets one up. Chat offline, or ask from any app. No account.`,
     ogImage: '/og-image.png',
     ogImageAlt: `${name}: private AI that just works on the Mac you already own.`,
   },
@@ -40,6 +40,7 @@ export const content = {
     links: [
       { href: '#how', label: 'How it works' },
       { href: '#features', label: 'Features' },
+      { href: config.links.guides, label: 'Guides' },
       { href: config.links.privacy, label: 'Privacy' },
       { href: config.links.support, label: 'Support' },
     ],
@@ -322,6 +323,7 @@ export const content = {
   footer: {
     tagline: 'Private AI for the Mac you already own.',
     links: [
+      { key: 'guides', label: 'Guides' },
       { key: 'privacy', label: 'Privacy policy' },
       { key: 'terms', label: 'Terms of use' },
       { key: 'support', label: 'Support' },
