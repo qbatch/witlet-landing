@@ -35,7 +35,9 @@ const fileFor = (path) => {
   return join(dist, clean.endsWith('/') ? `${clean}index.html` : clean);
 };
 
-const files = walk(dist).filter((file) => file.endsWith('.html'));
+/** Search-engine ownership files (Google's google<id>.html) are not pages. */
+const isVerification = (file) => /(^|\/)google[0-9a-f]+\.html$/.test(file);
+const files = walk(dist).filter((file) => file.endsWith('.html') && !isVerification(file));
 const pages = {};
 
 for (const file of files) {
