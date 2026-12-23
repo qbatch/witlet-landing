@@ -14,6 +14,8 @@ import { config } from './config.js';
 
 const name = config.productName;
 const req = config.requirements;
+/** Version 1.2.0 is out: iPhone, iPad and Voice Mode are no longer "coming soon". */
+const mobile = config.mobileLive;
 
 /** The job cards. Same ids and order as Job.swift in the Mac app. */
 export const jobs = [
@@ -28,7 +30,7 @@ export const jobs = [
 export const content = {
   meta: {
     title: `Private AI chat for Mac that works offline — ${name}`,
-    description: `${name} checks your Mac, shows which AI models fit the job you want, and sets one up. Chat offline, or ask from any app. No account.`,
+    description: `${name} sets up an AI model that fits your Mac. Chat offline, ask your own files, get meeting notes and ask from any app. No account.`,
     ogImage: '/og-image.png',
     ogImageAlt: `${name}: private AI that just works on the Mac you already own.`,
   },
@@ -51,9 +53,9 @@ export const content = {
   },
 
   hero: {
-    eyebrow: 'For Macs with Apple silicon',
+    eyebrow: mobile ? 'For Mac, iPhone and iPad' : 'For Macs with Apple silicon',
     title: 'Private AI that just works on the Mac you already own.',
-    subtitle: `${name} checks this Mac, shows which AI models fit the job you want, and sets one up. No account, and no technical questions.`,
+    subtitle: `Chat, ask your own files and get meeting notes, all on your Mac. ${name} finds the AI models that fit it and sets one up. No account, and no technical questions.`,
     primaryCta: 'Get the app',
     secondaryCta: 'See how it works',
     note: 'No account. Works offline after one download.',
@@ -195,6 +197,86 @@ export const content = {
     hint: 'Not sure how much memory you have? Open the Apple menu and choose About This Mac.',
   },
 
+  /** The big features, each with a small illustration (templates/visuals.js, highlightVisual). */
+  highlights: {
+    eyebrow: 'Features',
+    title: 'More than a chat. Still only on your Mac.',
+    intro: 'Your files, your meetings and your pictures, answered by a model that never sends them anywhere.',
+    items: [
+      {
+        id: 'library',
+        title: 'Ask your own files',
+        text: 'Add folders to the Library, then search them as you type or ask a question. Answers show the file and the place they came from. When nothing matches, it says so.',
+        visual: {
+          question: 'When does the lease end?',
+          answer: 'It ends on 31 March 2027. You need to give two months’ notice.',
+          sources: [
+            { n: 1, file: 'Lease 2025.pdf', place: 'page 3' },
+            { n: 2, file: 'Flat notes.md', place: 'Moving out' },
+          ],
+        },
+      },
+      {
+        id: 'meetings',
+        title: 'Meeting notes that write themselves',
+        text: 'Record a meeting or a voice note and watch the words appear. When you stop, you get a summary, decisions and action items, each with the time it was said.',
+        visual: {
+          name: 'Team catch-up',
+          time: '24:10',
+          heading: 'Action items',
+          actions: [
+            { text: 'Send the new budget to Priya', at: '04:12', done: true },
+            { text: 'Book the venue for March', at: '11:38' },
+            { text: 'Ask Tom about the photos', at: '19:05' },
+          ],
+        },
+      },
+      {
+        id: 'tables',
+        title: 'Turn a picture into a table',
+        text: 'Point it at a photo of a table. Check the cells it wasn’t sure of, then copy it or save it as Excel or CSV.',
+        visual: {
+          rows: [
+            ['Item', 'Qty', 'Price'],
+            ['Oat milk', '2', '3.80'],
+            ['Coffee', '1', '9.50'],
+            ['Bread', '3', '6.60'],
+          ],
+          unsure: [3, 1],
+          actions: ['Copy', 'CSV', 'Excel'],
+        },
+      },
+      {
+        id: 'shortcuts',
+        title: 'Shortcuts, Spotlight and Siri',
+        text: 'Ask a question or summarise text without opening the window, and pass the answer on to the next step.',
+        visual: { query: 'Summarise with Witlet', results: ['Ask Witlet', 'Run Quick Action', 'Open Quick Ask'] },
+      },
+      {
+        id: 'assistants',
+        title: 'Assistants you make yourself',
+        text: 'Give one a name, an icon and instructions. Send it to a friend as a small file. Your chats aren’t in it.',
+        visual: { name: 'Recipe Coach', note: 'Suggests dinners from what’s in the fridge', action: 'Share' },
+      },
+    ],
+    illustration: 'Illustrations with made-up examples.',
+    upcoming: {
+      badge: mobile ? 'New' : 'Coming soon',
+      items: [
+        {
+          id: 'voice',
+          title: 'Voice Mode',
+          text: 'Talk with your model hands-free. It listens, answers aloud and stops when you cut in. No recording is kept.',
+        },
+        {
+          id: 'mobile',
+          title: `${name} on iPhone and iPad`,
+          text: 'The same private chat in your pocket, with photos, scans and files. It picks a model that fits the device.',
+        },
+      ],
+    },
+  },
+
   pillars: {
     eyebrow: 'Why it’s different',
     title: 'Six promises, kept by design.',
@@ -203,7 +285,7 @@ export const content = {
       { icon: 'gauge', title: 'A fit you can read', text: 'Excellent fit, Good fit, Poor fit, or Won’t run. Speed in words, such as Faster than you read.' },
       { icon: 'proof', title: 'Never freezes your Mac', text: 'It won’t load a model your Mac can’t handle, or one that doesn’t fit in the memory free right now.' },
       { icon: 'speech', title: 'Plain language', text: 'No model names or jargon unless you turn on Technical details.' },
-      { icon: 'lock', title: 'Truly offline and private', text: 'No account and no analytics. Chats, documents, pictures and dictation stay on your Mac.' },
+      { icon: 'lock', title: 'Truly offline and private', text: 'No account and no analytics. Chats, files, pictures, recordings and dictation stay on your Mac.' },
       { icon: 'rise', title: 'Switch any time', text: 'Download another model in the background, or remove one. Your chats stay either way.' },
     ],
   },
@@ -214,14 +296,17 @@ export const content = {
     intro: 'Everything here is in the app. Nothing is locked behind a subscription.',
     items: [
       { icon: 'mic', title: 'Dictate on this Mac', text: 'Speak into the message box. The words stay here, and nothing is sent until you send the message.' },
-      { icon: 'photo', title: 'Show it pictures', text: 'With a model that can see, attach, paste or drop up to four pictures. They’re shrunk on your Mac.' },
+      { icon: 'photo', title: 'Show it pictures', text: 'Any model can work with the text in a picture. One that can see takes up to four pictures a message.' },
       { icon: 'doc', title: 'Ask about documents', text: 'Attach PDFs, Word files, spreadsheets and more. They’re read on your Mac, and answers point to the page they come from.' },
-      { icon: 'chats', title: 'Keep several chats', text: 'A sidebar with search, rename and delete. Pin the ones you use most, and archive the rest without deleting them.' },
+      { icon: 'chats', title: 'Keep several chats', text: 'Search, rename, pin and archive them. Group the ones that belong together into projects.' },
       { icon: 'bolt', title: 'Ask from any app', text: 'Select text and choose Ask Witlet from the Services menu, or press Control-Option-Command-Space. A small panel answers over the app you’re in.' },
       { icon: 'share', title: 'Share and export', text: 'Save or share a chat as plain text, Markdown or a PDF. Export All Chats keeps a copy of everything in one file.' },
+      { icon: 'globe', title: 'In your language', text: 'The app comes in 13 languages, including Arabic with a right-to-left layout.' },
       { icon: 'keys', title: 'Shortcuts for the rest', text: 'A command palette with Command-K, and every shortcut listed with Command-slash.' },
       { icon: 'meter', title: 'See when a chat fills up', text: 'A small meter shows how much of the conversation the model can still hold.' },
       { icon: 'models', title: 'Manage models', text: 'See type, fit, memory, size and licence. Filter to what’s downloaded. Remove one when you want the space back.' },
+      { icon: 'help', title: 'Help inside the app', text: 'Report a problem and read the reply without leaving Witlet. You see what’s in a report before it’s sent.' },
+      { icon: 'terminal', title: 'For developers', text: 'An optional local server lets editors and scripts on your Mac use the models you downloaded. It’s off until you turn it on.' },
     ],
   },
 
@@ -229,7 +314,7 @@ export const content = {
     eyebrow: 'Privacy',
     title: 'Turn off the internet. Keep going.',
     text: 'After the model download, chat runs on your Mac. Your words never leave it. Try the switch.',
-    points: ['No account', 'Chats, documents, pictures and dictation stay here', 'Works in airplane mode'],
+    points: ['No account', 'Chats, files, pictures, recordings and dictation stay here', 'Works in airplane mode'],
     policyLabel: 'Read the privacy policy',
     toggle: 'Airplane mode',
     statusOn: 'Airplane mode is on. It’s still answering.',
@@ -249,8 +334,8 @@ export const content = {
     items: [
       {
         role: 'A lawyer',
-        title: 'Drafting client letters offline',
-        text: 'Client details stay on the Mac. Draft the letter here, then paste it into Mail or Word. Both keep running, because the model leaves them room.',
+        title: 'Finding the clause, offline',
+        text: 'Add the case folder to the Library and ask which contract mentions it. The answer names the file and the page. Client details stay on the Mac.',
       },
       {
         role: 'A student',
@@ -273,11 +358,15 @@ export const content = {
     items: [
       {
         q: 'Is it really offline?',
-        a: `After the model is on your Mac, chat runs there. Turn on airplane mode and keep going. The chat says “Offline, nothing leaves your Mac”. Once a day, if you are online, ${name} may fetch a small signed list of models. That check sends nothing about you or your Mac.`,
+        a: `After the model is on your Mac, chat runs there. Turn on airplane mode and keep going. Once a day, if you are online, ${name} may fetch a small signed list of models. That check sends nothing about you or your Mac. Help & Support goes online too, once you open it to report a problem.`,
       },
       {
-        q: 'Which Macs work?',
-        a: `A Mac with ${req.chip}, running ${req.os}. ${req.minMemory} of memory works for small models. ${req.recommendedMemory} or more is more comfortable.`,
+        q: mobile ? 'Which devices work?' : 'Which Macs work?',
+        a: `A Mac with ${req.chip}, running ${req.os}. ${req.minMemory} of memory works for small models. ${req.recommendedMemory} or more is more comfortable.${
+          mobile
+            ? ` Or an iPhone or iPad with ${req.mobileOs}. Setup checks the device, and says so if it can’t run a model.`
+            : ' Versions for iPhone and iPad are on the way.'
+        }`,
       },
       {
         q: 'How big are the downloads?',
@@ -300,22 +389,31 @@ export const content = {
         a: `Yes. Select text in Mail, Safari or any other app and choose Services ▸ Ask Witlet or Summarise with Witlet. Or press Control-Option-Command-Space from anywhere. A small panel opens over the app you’re in. Nothing in it is saved unless you choose Continue in ${name}.`,
       },
       {
+        q: 'Can it answer from my own files?',
+        a: 'Yes. Attach up to three documents to a message, or add whole folders to the Library in Settings and ask across all of them. It reads PDFs, Word files, spreadsheets, text, code and the words in pictures. Answers show which file and page they came from. Your files are never changed or uploaded.',
+      },
+      {
+        q: 'Does it record my meetings?',
+        a: `Only when you start a recording. ${name} listens through the microphone, turns the speech into text on your Mac, and writes notes when you stop. It can’t hear the sound other apps play, so on a call, use your speakers. Tell people before you record them. The rules differ from place to place.`,
+      },
+      {
         q: 'Do you collect my data?',
-        a: `No. There’s no account and no analytics. Conversations, documents, pictures and dictation stay on your Mac. The privacy policy has the full account, including the daily model-list check.`,
+        a: `There’s no account and no analytics. Conversations, files, pictures, recordings and dictation stay on your Mac. We receive something only if you send a report in Help & Support, and you can review what goes with it first. The privacy policy has the full account.`,
       },
     ],
   },
 
   download: {
     eyebrow: 'Get the app',
-    title: `${name} is on the Mac App Store.`,
-    text: `A Mac app from ${config.companyName}. No account to create. After one model download, the chat works offline.`,
+    title: `${name} is on the ${mobile ? '' : 'Mac '}App Store.`,
+    text: `Free, from ${config.companyName}. No account to create. After one model download, the chat works offline.${mobile ? ' One app for Mac, iPhone and iPad.' : ''}`,
     points: [
       `Needs a Mac with ${req.chip}, running ${req.os}.`,
       `${req.minMemory} of memory runs small models. ${req.recommendedMemory} or more is more comfortable.`,
+      ...(mobile ? [`Or an iPhone or iPad with ${req.mobileOs}.`] : []),
       'Setup is five steps. The download is the part that takes a while.',
     ],
-    storeCta: 'View on the Mac App Store',
+    storeCta: mobile ? 'View on the App Store' : 'View on the Mac App Store',
     storeFallback: `Search the Mac App Store for ${config.appStoreName} by ${config.companyName}.`,
     support: 'Questions first? Read the support page.',
   },
@@ -329,14 +427,14 @@ export const content = {
       { key: 'support', label: 'Support' },
     ],
     copyright: `© ${config.copyrightYear} ${config.companyName}`,
-    trademark: 'Mac and macOS are trademarks of Apple Inc.',
+    trademark: 'Mac, macOS, iPhone, iPad, Siri and Spotlight are trademarks of Apple Inc.',
   },
 
   pages: {
     privacy: {
       path: config.links.privacy,
       metaTitle: `Privacy policy — ${name}`,
-      metaDescription: `What ${name} for Mac does with your information: chats, documents, pictures and dictation stay on your Mac. No account and no analytics.`,
+      metaDescription: `What ${name} does with your information: chats, files, pictures and recordings stay on your device. No account and no analytics.`,
       eyebrow: 'Privacy policy',
       title: `How ${name} handles your information`,
       updated: `Last updated ${config.policyUpdated}`,
@@ -344,90 +442,112 @@ export const content = {
         {
           heading: 'The short version',
           paragraphs: [
-            `${name} is a Mac app from ${config.companyName}. It downloads an AI model once, then runs that model on your Mac. Your chats stay on that Mac. There is no account, and the app does not include analytics.`,
-            'This policy covers the Mac app and this website. It is written in plain language on purpose.',
+            `${name} is an app for Mac, iPhone and iPad from ${config.companyName}. It downloads an AI model, then runs that model on your device. Your chats stay on that device. There is no account, no advertising, no analytics and no tracking.`,
+            'We receive information from the app only when you use Help & Support, and only what is described under that heading below.',
+            'This policy covers the Mac, iPhone and iPad apps and this website. Some features are only on the Mac, or only in newer versions.',
           ],
         },
         {
-          heading: 'What the app does not collect',
-          paragraphs: [
-            'The app’s privacy manifest lists no collected data and no tracking. We don’t receive your conversations, the documents or pictures you attach, text you send from other apps, the audio from dictation, your Mac’s name, or a profile of you.',
-            'There is no sign-in. Nothing in the app is sent to an advertising or analytics service, because the app doesn’t have one.',
+          heading: 'What stays on your device',
+          paragraphs: ['These stay in the app’s own storage on your device. We don’t receive them or sync them:'],
+          list: [
+            'Your chats, projects and assistants, including pictures you attached. Pictures are shrunk before they’re saved with the chat.',
+            'The text read from documents, photos and scans you attached. The chat keeps the text, not the original file.',
+            'On the Mac, meeting recordings with their transcripts and notes, and the Library’s index of the folders you add. The app never changes the files in those folders.',
+            'Your settings, how far you got in setup, and the model licences you accepted.',
+            'The models you downloaded.',
           ],
         },
         {
-          heading: 'What stays on your Mac',
+          heading: 'Camera, photos and files',
           paragraphs: [
-            'These stay in the app’s own storage on your Mac, and they are not synced by us:',
+            `${name} gets only the photos and files you choose, and on the Mac, the folders you add to the Library. On iPhone and iPad, it uses the camera only when you take a photo or scan a document to attach. All of it is read on your device and is not sent to us.`,
+          ],
+        },
+        {
+          heading: 'Your voice',
+          paragraphs: [
+            'Dictation, voice chat and, on the Mac, Meetings use the microphone only while you use them. Your speech is turned into text on your device, by Apple’s on-device speech recognition or by a speech model if you choose to download one. If your device can’t do that for your language, the app says so and does not send the audio anywhere.',
+            'Dictation and voice chat keep no recording. Meetings keeps its recording on your Mac until you delete it.',
+            'The first time, your device asks you to allow the microphone and speech recognition. You can turn either off in your device’s settings.',
+          ],
+        },
+        {
+          heading: 'Using it from other apps on the Mac',
+          paragraphs: [
+            `When you choose Ask ${name}, Summarise with ${name} or Ask ${name} About Files, or use its actions in Shortcuts, macOS hands the text or files to ${name} on your Mac. They are read there and not sent to us. The Quick Ask panel isn’t saved unless you choose Continue in ${name}.`,
+            'If you turn on the local server in Settings ▸ Developer, other apps on the same Mac can use your models. It accepts connections only from that Mac and is off unless you turn it on. What those apps do with the answers is up to them.',
+          ],
+        },
+        {
+          heading: 'When the app uses the network',
+          paragraphs: ['Chatting doesn’t use the network. The app connects to the internet for these things:'],
+          list: [
+            'Downloading models. Models you choose, including optional search and speech models, come from Hugging Face. We add no account and no information about you. Hugging Face can see an ordinary download request, including your IP address, and handles it under its own privacy policy.',
+            `The list of models. At most once a day, the app gets a small signed list from ${config.siteUrl.replace('https://', '')}. The request has no cookies and nothing about you or your device beyond what any web request shows, such as your IP address.`,
+            'Help & Support, when you use it, and reply notifications if you allow them.',
+          ],
+        },
+        {
+          heading: 'Help & Support',
+          paragraphs: [
+            'Help & Support lets you report a problem and read our replies. Nothing is sent to our support service until you open Report a problem or My tickets. When you first open either one, the app registers with the service and gets a random ID and a secret key, so that only you can see your reports. The key is kept in your device’s keychain. The ID isn’t an advertising ID and isn’t used to track you.',
+            'When you send a report, we receive:',
           ],
           list: [
-            'Your chats and the messages in them, including any pictures you attached, and which chats you pinned or archived. Pictures are shrunk on your Mac before they’re saved with the chat.',
-            'The text read from documents you attached. The chat keeps that text, not the file itself.',
-            'How far you got in setup, whether you turned Technical details on, your Quick Ask settings, and the model licences you accepted.',
-            'The model files you downloaded.',
+            'The category, subject and description you write, and any replies.',
+            'The app version, system version, type of device and app language.',
+            'One picture, if you choose to add one. It is sent without its location or camera details.',
+            'Diagnostics, if you choose to include them. You can review them first. They are recent app events, such as screens opened, actions, error codes and timings, and a short crash summary if there is one. They don’t include your chats, file names or anything you typed in a chat.',
           ],
         },
         {
-          heading: 'Asking from other apps',
+          heading: 'How we use reports',
           paragraphs: [
-            `When you choose Ask ${name}, Summarise with ${name} or Ask ${name} About Files from the Services menu, macOS hands the selected text or files to ${name} on your Mac. They are read there and never sent anywhere. Using the Services menu and the Quick Ask shortcut needs no extra permissions.`,
-            `The Quick Ask panel isn’t saved. It is cleared after 10 minutes hidden, unless you choose Continue in ${name}, which turns it into a saved chat on your Mac.`,
+            'We use this information only to answer your report, fix problems and protect the support service from abuse. We don’t sell it or use it for advertising. We don’t ask for your name or email address. Please don’t put private information in a report unless we need it to help you.',
+            'If you allow notifications after sending a report, the app gives our support service your device’s notification address, so Apple can deliver a notice when we reply. The notice has the report’s reference, not the text of the reply. If you turn notifications off, the app asks our service to delete the address the next time you open it.',
+          ],
+        },
+        {
+          heading: 'Your choices',
+          paragraphs: ['Both of these are in Settings ▸ General:'],
+          list: [
+            `Delete All Data deletes the chats, models and settings ${name} saved on your device, and any reports you haven’t sent. It offers to export your chats first. It doesn’t delete reports you already sent.`,
+            'Reset Support Identity unlinks your device from the reports you sent and deletes your notification address from our service. You will no longer see those reports in the app.',
           ],
         },
         {
           heading: 'Sharing and exporting',
           paragraphs: [
-            `${name} only shares or exports a chat when you ask it to. Export saves a file where you choose. Share hands the chat to the app or person you pick in the macOS share menu, and what happens next is up to that app. Export All Chats saves every chat in one file on your Mac. We don’t receive any of these.`,
-            `Delete All Data, in Settings ▸ About, deletes every chat, model, setting and accepted licence from this Mac. It offers to export your chats first.`,
-          ],
-        },
-        {
-          heading: 'Dictation',
-          paragraphs: [
-            'The microphone button (or Shift-Command-D) turns your speech into text on your Mac. Recognition is required to happen on the device. If this Mac can’t do that for your language, the app says so and does not send the audio anywhere else.',
-            'Words appear as you speak. They go into the message box when you stop, and they are not kept as a recording. Nothing is sent until you send the message, and sending only adds the text to the chat stored on your Mac. Escape throws the dictation away.',
-            'The first time, macOS asks you to allow the microphone and speech recognition. If either is off, the message box explains and can open System Settings.',
-          ],
-        },
-        {
-          heading: 'When the app uses the network',
-          paragraphs: [
-            'The network is used for two things, and chat itself is not one of them.',
-          ],
-          list: [
-            `Downloading the model you chose, and any model you add later. The files come from Hugging Face, pinned to a fixed version and checked against stored checksums. That connection is what delivers the files. ${name} doesn’t add an account or an analytics payload to it. The host that serves the files can see a normal download request, including an IP address, the way any download works.`,
-            `Once a day at most, if you are online, a small signed list of models from ${config.siteUrl.replace('https://', '')}. The request sends no cookies and nothing about you or your Mac. The user agent is the word “${name}”. If the list is missing, unsigned or older than the one the app already has, the app keeps what it has and says nothing.`,
+            `${name} shares or exports a chat, meeting or assistant only when you ask it to. It goes where you choose, and what happens next is up to the app or person you send it to. We don’t receive it.`,
           ],
         },
         {
           heading: 'Links in the app',
           paragraphs: [
-            `The privacy policy, terms of use and support links in ${name} open in your own browser. Share ${name} shares its App Store page, and Rate on the Mac App Store opens the store’s review form. The app doesn’t fetch these pages itself.`,
+            `The privacy policy, terms of use, support and model licence links open in your browser. Share ${name} shares its App Store page, and Rate opens the App Store. The App Store may also show its own rating request in the app. We don’t receive anything about you from these.`,
           ],
         },
         {
           heading: 'This website',
           paragraphs: [
-            `${config.siteUrl.replace('https://', '')} is a static site. It doesn’t have accounts, a waitlist, analytics, or cookies set by us. Your browser will still make ordinary requests for the pages themselves.`,
-            'The site also hosts the public model list the app checks. That file is the same for everyone. Reading it doesn’t identify you to the app.',
+            `${config.siteUrl.replace('https://', '')} is a static site. It has no accounts, analytics or cookies set by us. Your browser makes ordinary requests for the pages, which the company hosting the site can see. The site also hosts the public list of models, which is the same for everyone.`,
           ],
         },
         {
           heading: 'Children',
           paragraphs: [
-            `${name} is not made for children under 13, and we don’t knowingly collect personal information from anyone, including children.`,
+            `${name} is not made for children under 13, and we don’t knowingly collect personal information from children.`,
           ],
         },
         {
           heading: 'Changes',
-          paragraphs: [
-            'If this policy changes, the date at the top of this page changes with it. The app you already installed keeps behaving as described here: chats stay on your Mac.',
-          ],
+          paragraphs: ['If this policy changes, we will change the date at the top of this page.'],
         },
         {
           heading: 'Contact',
           paragraphs: [
-            `Questions about privacy go to the support page. ${config.companyName} is responsible for ${name}, not Apple.`,
+            `For questions about privacy, or about a report you sent, write to us in the app: Help ▸ Contact Support. ${config.companyName} is responsible for ${name}, not Apple.`,
           ],
         },
       ],
@@ -444,8 +564,8 @@ export const content = {
         {
           heading: 'Who this is between',
           paragraphs: [
-            `These terms are the user agreement between you and ${config.companyName} for the ${name} Mac app and for this website. By downloading the app or using the site, you agree to them.`,
-            'If you got the app from the Mac App Store, you also agree to Apple’s Licensed Application End User License Agreement. Where that license and these terms disagree about the store copy, Apple’s license wins. Apple is not responsible for the app, its content, or support. Those are our responsibility.',
+            `These terms are the user agreement between you and ${config.companyName} for the ${name} app and for this website. By downloading the app or using the site, you agree to them.`,
+            'If you got the app from the App Store, you also agree to Apple’s Licensed Application End User License Agreement. Where that license and these terms disagree about the store copy, Apple’s license wins. Apple is not responsible for the app, its content, or support. Those are our responsibility.',
           ],
         },
         {
@@ -458,7 +578,7 @@ export const content = {
         {
           heading: 'Your chats stay yours',
           paragraphs: [
-            'Conversations, the text of attached documents, attached pictures and dictated text are stored on your Mac, not by us. You are responsible for them, including anything confidential you type, and for your own backups. Export All Chats can save a copy. Removing the app, or removing its data, can delete them.',
+            'Conversations, the text of attached documents, attached pictures, meeting recordings and notes, and dictated text are stored on your Mac, not by us. You are responsible for them, including anything confidential you type, and for your own backups. Export All Chats can save a copy. Removing the app, or removing its data, can delete them.',
             'When you share or export a chat, the file or message goes where you send it. Once it leaves the app, it is up to you and the app you shared it with.',
             'Dictation writes text into the message box. It does not send audio off your Mac. Pictures you attach are prepared on your Mac and saved with the chat.',
           ],
@@ -474,6 +594,12 @@ export const content = {
           heading: 'Answers can be wrong',
           paragraphs: [
             'Answers come from a model running on your Mac. They can be wrong, incomplete, or unsuitable. Check anything important. The app is not a lawyer, a doctor, a financial adviser, or a substitute for your own judgment, and it isn’t an official source for exams, contracts, or professional work.',
+          ],
+        },
+        {
+          heading: 'Recording other people',
+          paragraphs: [
+            'Meetings records only when you start it. Many places require you to tell people, or get their consent, before you record them. That is your responsibility.',
           ],
         },
         {
@@ -508,18 +634,22 @@ export const content = {
     support: {
       path: config.links.support,
       metaTitle: `Support — ${name}`,
-      metaDescription: `Answers for ${name} on the Mac: setup, offline chat, documents, asking from other apps, sharing and exporting, models, and privacy.`,
+      metaDescription: `Answers for ${name} on the Mac: setup, offline chat, documents, the Library, meetings, asking from other apps, exporting, models, and privacy.`,
       eyebrow: 'Support',
       title: `Help with ${name}`,
       updated: `Last updated ${config.policyUpdated}`,
-      intro: 'Short answers for setup, everyday chat, and privacy. The app itself uses the same plain language.',
+      intro: `Short answers for setup, everyday chat, and privacy. To reach us, open ${name} and choose Help ▸ Contact Support.`,
       contactTitle: 'Still stuck?',
       contactText:
         'Tell us which macOS version you are on, what you expected to happen, and the words on the screen if there are any. Your chats are not included unless you choose to describe them.',
       items: [
         {
           q: 'Is it really offline?',
-          a: `After the model is downloaded, chat runs on your Mac, including in airplane mode. The chat shows “Offline, nothing leaves your Mac”. Once a day, if you are online, the app may fetch a small signed list of models from ${config.siteUrl.replace('https://', '')}. That request sends nothing about you or your Mac. Model files download from Hugging Face, pinned to a fixed version and checked before they are kept.`,
+          a: `After the model is downloaded, chat runs on your Mac, including in airplane mode. Once a day, if you are online, the app may fetch a small signed list of models from ${config.siteUrl.replace('https://', '')}. That request sends nothing about you or your Mac. Model files download from Hugging Face, pinned to a fixed version and checked before they are kept. Help & Support goes online once you open it to report a problem or read replies.`,
+        },
+        {
+          q: 'How do I report a problem?',
+          a: `Choose Help ▸ Contact Support, or Settings ▸ About ▸ Contact Support. Describe what happened, and add a picture if it helps. You can include a short list of what ${name} was doing, and review it first. It never has your chats, documents or anything you typed in a chat. Replies appear under My tickets in the same window. No email address is needed.`,
         },
         {
           q: 'Which Macs work?',
@@ -555,7 +685,19 @@ export const content = {
         },
         {
           q: 'Can it look at pictures?',
-          a: 'Yes, when the model in use can see. Attach them with the paperclip (Shift-Command-A), or paste or drop them onto the message box. Up to four a message. They are shrunk on your Mac and saved with that chat. A text-only model can still read documents, but not pictures.',
+          a: 'Yes. Attach them with the paperclip (Shift-Command-A), or paste or drop them onto the message box. A model that can see takes up to four a message. They are shrunk on your Mac and saved with that chat. With a text-only model, the words in the picture are read into text on your Mac instead, up to three pictures a message.',
+        },
+        {
+          q: 'Can it turn a picture of a table into a spreadsheet?',
+          a: 'Yes. Control-click the picture in a chat and choose Extract Table, or choose File ▸ Extract Table from Picture. The table opens as a grid beside the picture, with the cells it was unsure of tinted. Fix anything that needs it, then copy it or save it as CSV or Excel.',
+        },
+        {
+          q: 'How do I search or ask my own folders?',
+          a: `Open ${name} ▸ Settings ▸ Library and add a folder. ${name} indexes the text of its files on your Mac: PDFs, Word, RTF, text, Markdown, code, HTML, spreadsheets, and the words in pictures. File ▸ Search Library (Shift-Command-F) finds words as you type. To ask instead, click the books button in the message box and choose My Library or one folder. Answers list their sources, and clicking one opens the passage. When nothing matches, ${name} says so. Your files are never changed.`,
+        },
+        {
+          q: 'How do I record a meeting?',
+          a: `Choose File ▸ New Recording (Control-Command-R). Words show as they are heard. When you stop, the model writes a summary, key points, decisions, action items and open questions, each with the time it was said. Click a time to play the recording from there. Export the notes as Markdown, PDF or plain text. ${name} records the microphone only, not the sound other apps play, so use your speakers on a call. Recording people may need their consent where you are.`,
         },
         {
           q: 'Can I hand it a PDF or a Word file?',
@@ -574,16 +716,28 @@ export const content = {
           a: `Select text in any app, Control-click it and choose Services ▸ Ask ${name} or Summarise with ${name}. In the Finder, select files and choose Ask ${name} About Files. Or press Control-Option-Command-Space from anywhere, even over full-screen apps. A small panel opens with quick actions: Summarise, Explain, Key points and Draft a reply. Nothing in the panel is saved unless you choose Continue in ${name}. Change or turn off the shortcut in ${name} ▸ Settings ▸ Quick Ask. No extra permissions are needed.`,
         },
         {
+          q: `Does ${name} work with Shortcuts and Siri?`,
+          a: `Yes. ${name}’s actions are listed under ${name} in the Shortcuts app: ask a question, run a quick action on some text, ask about files, open Quick Ask, or start a new chat or a recording. Try “Ask ${name}” in Spotlight or with Siri. Answers are written on your Mac.`,
+        },
+        {
+          q: 'Can I make my own assistant?',
+          a: 'Yes, in Settings ▸ Assistants. Give it a name, an icon and instructions. Share sends it to someone as a small file with only those three things in it. When someone sends you one, open the file and you can read it before you add it.',
+        },
+        {
+          q: 'Can other apps use my models?',
+          a: 'Developers can turn on a local server in Settings ▸ Developer. Editors and scripts on the same Mac can then use the models you downloaded, through the OpenAI API format. It is off by default and accepts connections from this Mac only.',
+        },
+        {
           q: 'Can I save or share a chat?',
           a: 'Yes. Use Share or Export in a chat’s menu in the sidebar, the Share button in the chat’s toolbar, or Chat ▸ Export Chat. Choose plain text, Markdown or PDF. Shift-Command-E exports as Markdown. To keep a copy of everything, choose File ▸ Export All Chats. It saves every chat, with its pictures and the text of its documents, in one file.',
         },
         {
           q: 'Where are my chats kept?',
-          a: 'On this Mac, inside the app. They are not uploaded and not synced by us. Deleting a chat removes it from the app. Settings ▸ About ▸ Delete All Data deletes every chat, downloaded model and setting at once. It offers to export your chats first.',
+          a: 'On this Mac, inside the app. They are not uploaded and not synced by us. Deleting a chat removes it from the app. Settings ▸ General ▸ Delete All Data deletes every chat, meeting, downloaded model and setting at once. It offers to export your chats first.',
         },
         {
           q: 'Do you collect my data?',
-          a: 'No account, no analytics, and the privacy manifest lists nothing collected. Chats, documents, pictures, text you send from other apps and dictation audio stay on your Mac. See the privacy policy for the model download and the daily model-list check.',
+          a: 'There is no account and no analytics. Chats, files, pictures, recordings, text you send from other apps and dictation audio stay on your Mac. We receive something only when you use Help & Support. The privacy policy lists exactly what.',
         },
         {
           q: 'How is this different from an online chatbot?',

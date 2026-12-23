@@ -1,5 +1,8 @@
-/* Design tokens. One calm accent (teal-green = "fits safely"), used only for
-   CTAs, highlights and progress. Dark theme follows prefers-color-scheme. */
+/* Design tokens, with the same roles as the app:
+   - accent (blue): actions, selection and progress, as the app's buttons are;
+   - fit (the app's brandTeal): what fits, what's private, what stays on the Mac;
+   - brand (cyan, blue, violet, from the icon): glows, the icon's tile and the waveform. Never text.
+   Dark theme follows prefers-color-scheme. */
 
 :root {
   color-scheme: light dark;
@@ -52,9 +55,9 @@
   --stagger: 70ms;
 
   /* Light palette */
-  --bg: #fbfbf9;
+  --bg: #fafbff;
   --bg-elev: #ffffff;
-  --bg-sunken: #f2f3f0;
+  --bg-sunken: #f0f2fa;
   --bg-glass: rgba(255, 255, 255, 0.72);
   --ink: #0e1012;
   --ink-2: #464b51;
@@ -62,19 +65,33 @@
   --line: rgba(14, 16, 18, 0.1);
   --line-strong: rgba(14, 16, 18, 0.18);
 
-  --accent: #0b7a63;
-  --accent-hover: #086652;
+  --accent: #3454d8;
+  --accent-hover: #2843b8;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(11, 122, 99, 0.1);
-  --accent-line: rgba(11, 122, 99, 0.35);
-  --accent-glow-1: rgba(20, 168, 130, 0.32);
-  --accent-glow-2: rgba(70, 190, 160, 0.24);
-  --accent-glow-3: rgba(140, 210, 170, 0.28);
+  --accent-soft: rgba(52, 84, 216, 0.09);
+  --accent-line: rgba(52, 84, 216, 0.38);
+
+  --fit: #0b7a63;
+  --fit-soft: rgba(11, 122, 99, 0.1);
+
+  --brand-cyan: #8fe3f7;
+  --brand-blue: #5b82f0;
+  --brand-violet: #b06cf0;
+  --brand-pink: #d88af0;
+  --brand-gradient: linear-gradient(100deg, var(--brand-cyan), var(--brand-blue) 45%, var(--brand-violet) 75%, var(--brand-pink));
+  --glow-1: rgba(120, 205, 245, 0.34);
+  --glow-2: rgba(176, 108, 240, 0.22);
+  --glow-3: rgba(91, 130, 240, 0.24);
+  /* The icon's background: light from the top left, violet in the bottom right. */
+  --tile:
+    radial-gradient(90% 90% at 4% 4%, #24507f, transparent 62%),
+    radial-gradient(80% 90% at 100% 100%, #5a286e, transparent 68%),
+    #0a123b;
 
   /* Memory-bar segments (Scene 4) */
-  --seg-os: #aeb3ad;
-  --seg-apps: #d3d6d1;
-  --seg-model: #2b3035;
+  --seg-os: #a9afbe;
+  --seg-apps: #d2d6e2;
+  --seg-model: #3454d8;
 
   --danger: #b42318;
 
@@ -96,28 +113,32 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0a0b0c;
-    --bg-elev: #15171a;
-    --bg-sunken: #101214;
-    --bg-glass: rgba(21, 23, 26, 0.72);
+    --bg: #090b17;
+    --bg-elev: #14172a;
+    --bg-sunken: #0e1120;
+    --bg-glass: rgba(15, 18, 34, 0.74);
     --ink: #f2f3f1;
     --ink-2: #b0b5ba;
     --ink-3: #8b9197;
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.16);
 
-    --accent: #3ccfa8;
-    --accent-hover: #5fdcbb;
-    --accent-ink: #03241c;
-    --accent-soft: rgba(60, 207, 168, 0.12);
-    --accent-line: rgba(60, 207, 168, 0.4);
-    --accent-glow-1: rgba(40, 190, 150, 0.22);
-    --accent-glow-2: rgba(30, 140, 120, 0.2);
-    --accent-glow-3: rgba(90, 200, 160, 0.14);
+    --accent: #8fa8ff;
+    --accent-hover: #abbeff;
+    --accent-ink: #0a1238;
+    --accent-soft: rgba(143, 168, 255, 0.13);
+    --accent-line: rgba(143, 168, 255, 0.42);
 
-    --seg-os: #5d646b;
-    --seg-apps: #393e44;
-    --seg-model: #d9dcd8;
+    --fit: #3ccfa8;
+    --fit-soft: rgba(60, 207, 168, 0.12);
+
+    --glow-1: rgba(70, 150, 220, 0.24);
+    --glow-2: rgba(160, 84, 220, 0.24);
+    --glow-3: rgba(70, 96, 220, 0.24);
+
+    --seg-os: #5c6480;
+    --seg-apps: #363c56;
+    --seg-model: #8fa8ff;
 
     --danger: #ff8a7a;
 

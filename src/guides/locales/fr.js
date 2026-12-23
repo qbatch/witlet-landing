@@ -86,6 +86,14 @@ export default {
         text: 'Joignez des PDF, des fichiers Word, des feuilles de calcul et plus encore. Ils sont lus sur votre Mac, et les réponses indiquent la page dont elles sont tirées.',
       },
       {
+        title: 'Trouve des réponses dans vos fichiers',
+        text: 'Ajoutez des dossiers à la Bibliothèque et interrogez-les tous à la fois. Les réponses indiquent le fichier et l’endroit dont elles sont tirées.',
+      },
+      {
+        title: 'Prend des notes de réunion',
+        text: 'Enregistrez une réunion sur votre Mac. À l’arrêt, Witlet rédige un résumé, les décisions et les actions à mener.',
+      },
+      {
         title: 'Répond depuis n’importe quelle app',
         text: 'Sélectionnez du texte et choisissez Demander à Witlet dans le menu Services, ou appuyez sur Contrôle + Option + Commande + Espace.',
       },
@@ -775,7 +783,7 @@ export default {
           },
           {
             q: 'Que se passe-t-il avec un modèle « Texte uniquement » ?',
-            a: 'Un modèle « Texte uniquement » ne peut pas regarder d’images. Il peut tout de même lire des documents, car Witlet les convertit d’abord en texte.',
+            a: 'Un modèle « Texte uniquement » ne peut pas regarder d’images. Witlet convertit alors en texte, sur votre Mac, les mots présents dans l’image, comme pour les documents : vous pouvez donc poser des questions dessus.',
           },
           {
             q: 'Mes images sont-elles envoyées en ligne ?',
@@ -925,7 +933,7 @@ export default {
           ],
           [
             'Utilise le réseau pour',
-            'Télécharger le modèle que vous avez choisi, et une petite liste signée de modèles au plus une fois par jour',
+            'Télécharger le modèle que vous avez choisi, et une petite liste signée de modèles au plus une fois par jour, ainsi que « Aide et assistance » lorsque vous l’utilisez',
           ],
           ['Provenance des modèles', 'Hugging Face, à une version fixe, avec vérification après le téléchargement'],
           [
@@ -941,7 +949,7 @@ export default {
         faq: [
           {
             q: 'Quand Witlet utilise-t-il Internet ?',
-            a: 'Pour télécharger un modèle que vous avez choisi et, au plus une fois par jour si vous êtes en ligne, pour récupérer une petite liste signée de modèles. Cette requête n’envoie rien sur vous ni sur votre Mac. Les liens vers la politique de confidentialité, les conditions d’utilisation et la page d’assistance s’ouvrent dans votre navigateur.',
+            a: 'Pour télécharger un modèle que vous avez choisi et, au plus une fois par jour si vous êtes en ligne, pour récupérer une petite liste signée de modèles. Cette requête n’envoie rien sur vous ni sur votre Mac. Les liens vers la politique de confidentialité, les conditions d’utilisation et la page d’assistance s’ouvrent dans votre navigateur. « Aide et assistance » se connecte lorsque vous l’ouvrez, pour envoyer votre signalement et récupérer les réponses.',
           },
           {
             q: 'Quelle différence avec un chatbot en ligne ?',

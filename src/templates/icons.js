@@ -20,6 +20,9 @@ const PILLARS = {
   meter: '<circle cx="12" cy="12" r="8" pathLength="1"/><path d="M12 12.5V7.5" pathLength="1"/>',
   models: '<path d="M4 7.5h16M4 12h16M4 16.5h10" pathLength="1"/>',
   doc: '<path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h6l4.5 4.5v12A1.5 1.5 0 0 1 17 21H8a1.5 1.5 0 0 1-1.5-1.5z" pathLength="1"/><path d="M14 3v4.5h4.5M9.5 12.5h5M9.5 16h5" pathLength="1"/>',
+  globe: '<circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M3.5 12h17" pathLength="1"/><path d="M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z" pathLength="1"/>',
+  help: '<circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.6 2.1c-.8.5-1.2.9-1.2 1.8" pathLength="1"/><path d="M12 16.4h.01" pathLength="1"/>',
+  terminal: '<rect x="3.5" y="5" width="17" height="14" rx="2.5" pathLength="1"/><path d="M7.5 9.5l2.5 2.5-2.5 2.5M12.5 14.5h4" pathLength="1"/>',
   bolt: '<path d="M13.5 3L5.5 13.5h6l-1 7.5 8-10.5h-6z" pathLength="1"/>',
   share: '<path d="M12 14.5V3.5M8 7.5l4-4 4 4" pathLength="1"/><path d="M8.5 10.5H7A1.5 1.5 0 0 0 5.5 12v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17 10.5h-1.5" pathLength="1"/>',
 };
@@ -30,6 +33,10 @@ export const icon = {
   arrowRight: () => svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 'icon icon-arrow'),
   replay: () => svg('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>', 'icon'),
   menu: () => svg('<path class="menu-line menu-line--top" d="M4 8h16"/><path class="menu-line menu-line--bottom" d="M4 16h16"/>', 'icon'),
+  doc: (className = 'icon') => svg(PILLARS.doc, className),
+  search: (className = 'icon') => svg('<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', className),
+  share: (className = 'icon') => svg(PILLARS.share, className),
+  phone: (className = 'icon') => svg('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>', className),
   lock: () => svg(PILLARS.lock, 'icon'),
   wifi: () =>
     svg(
@@ -40,9 +47,16 @@ export const icon = {
     svg('<path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4z"/>', 'icon icon-airplane'),
 };
 
-/** Wordmark glyph: the Witlet mark (the W, speech bubble and star on the app icon's tile).
+/** Wordmark glyph: the Witlet mark (the W and the speech cloud on the app icon's tile).
  * public/witlet-mark.png comes from the Mac app's Branding/witlet/witlet-mark-128.png, rendered
  * by Scripts/brand/render.sh. Decorative: the link around it carries the name. */
 export const logoMark = (src) =>
   `<img class="logo-mark" src="${src}" width="128" height="128" alt="" decoding="async" />`;
 
+/** The voice waveform from the app icon: five rounded bars in the brand's gradient. Decorative. */
+export const waveform = (className = '') =>
+  `<span class="waveform ${className}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+
+/** The app icon, edge to edge (Branding/witlet/witlet-tile-256.png in the app repo). Decorative. */
+export const appIcon = (src, className = '') =>
+  `<img class="app-icon ${className}" src="${src}" width="256" height="256" alt="" decoding="async" />`;

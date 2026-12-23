@@ -86,6 +86,14 @@ export default {
         text: 'Adjunta PDF, archivos de Word, hojas de cálculo y más. Se leen en tu Mac, y las respuestas indican la página de la que proceden.',
       },
       {
+        title: 'Encuentra respuestas en tus archivos',
+        text: 'Agrega carpetas a la Biblioteca y pregunta sobre todas a la vez. Las respuestas muestran el archivo y el lugar del que proceden.',
+      },
+      {
+        title: 'Toma notas de tus reuniones',
+        text: 'Graba una reunión en tu Mac. Al detener la grabación, Witlet escribe un resumen, las decisiones y las tareas pendientes.',
+      },
+      {
         title: 'Responde desde cualquier app',
         text: 'Selecciona texto y elige «Preguntar a Witlet» en el menú Servicios, o presiona Control-Opción-Comando-Espacio.',
       },
@@ -766,7 +774,7 @@ export default {
           },
           {
             q: '¿Qué pasa con un modelo de solo texto?',
-            a: 'Un modelo de solo texto no puede ver imágenes. Aun así, puede leer documentos, porque Witlet los convierte primero en texto.',
+            a: 'Un modelo de solo texto no puede ver imágenes. En su lugar, Witlet convierte en texto las palabras de la imagen en tu Mac, igual que con los documentos, así que puedes preguntar por ellas.',
           },
           {
             q: '¿Se suben mis imágenes?',
@@ -904,7 +912,7 @@ export default {
           ['Se queda en tu Mac', 'Los chats, los documentos, las imágenes, el texto enviado desde otras apps y el dictado'],
           [
             'Usa la red para',
-            'Descargar el modelo que elegiste y, como máximo una vez al día, una pequeña lista firmada de modelos',
+            'Descargar el modelo que elegiste y, como máximo una vez al día, una pequeña lista firmada de modelos, además de «Ayuda y soporte» cuando lo usas',
           ],
           ['Origen de los modelos', 'Hugging Face, fijados a una versión concreta y comprobados tras la descarga'],
           [
@@ -920,7 +928,7 @@ export default {
         faq: [
           {
             q: '¿Cuándo usa Witlet internet?',
-            a: 'Para descargar un modelo que hayas elegido y, como máximo una vez al día y si tienes conexión, para obtener una pequeña lista firmada de modelos. Esa solicitud no envía nada sobre ti ni sobre tu Mac. Los enlaces a la política de privacidad, las condiciones y la página de soporte se abren en tu navegador.',
+            a: 'Para descargar un modelo que hayas elegido y, como máximo una vez al día y si tienes conexión, para obtener una pequeña lista firmada de modelos. Esa solicitud no envía nada sobre ti ni sobre tu Mac. Los enlaces a la política de privacidad, las condiciones y la página de soporte se abren en tu navegador. «Ayuda y soporte» se conecta cuando lo abres, para enviar tu informe y recibir respuestas.',
           },
           {
             q: '¿En qué se diferencia de un chatbot en línea?',

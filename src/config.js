@@ -6,8 +6,8 @@
  */
 export const config = {
   productName: 'Witlet',
-  /** The full name on the Mac App Store (and in the app's Info.plist). */
-  appStoreName: 'Witlet: Private AI Assistant',
+  /** The full name on the Mac App Store listing. */
+  appStoreName: 'Witlet: Private Local AI Chat',
   companyName: 'Qbatch',
   copyrightYear: 2026,
 
@@ -15,13 +15,21 @@ export const config = {
   siteUrl: 'https://witlet.lixul.com',
 
   /** Shown on the privacy policy, terms and support page. */
-  policyUpdated: '26 November 2026',
+  policyUpdated: '23 December 2026',
+
+  /**
+   * Is version 1.2.0 (iPhone and iPad, Voice Mode) live on the App Store? While this is false the
+   * page says "Coming soon" for them and describes a Mac app. Set it to true on release day: the
+   * badges, the hero, the requirements, the FAQ and the search data follow.
+   */
+  mobileLive: false,
 
   requirements: {
     chip: 'Apple silicon (M1 or newer)',
     os: 'macOS 14 Sonoma or later',
     minMemory: '8 GB',
     recommendedMemory: '16 GB',
+    mobileOs: 'iOS or iPadOS 17 or later',
   },
 
   /**

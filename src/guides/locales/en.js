@@ -95,6 +95,14 @@ export default {
         text: 'Attach PDFs, Word files, spreadsheets and more. They are read on your Mac, and answers point to the page they come from.',
       },
       {
+        title: 'Finds answers in your files',
+        text: 'Add folders to the Library and ask across all of them. Each answer shows the file and the place it came from.',
+      },
+      {
+        title: 'Takes meeting notes',
+        text: 'Record a meeting on your Mac. When you stop, Witlet writes a summary, decisions and action items.',
+      },
+      {
         title: 'Answers from any app',
         text: 'Select text and choose Ask Witlet from the Services menu, or press Control-Option-Command-Space.',
       },
@@ -756,7 +764,7 @@ export default {
           },
           {
             q: 'What happens with a text-only model?',
-            a: 'A text-only model cannot look at pictures. It can still read documents, because Witlet turns those into text first.',
+            a: 'A text-only model cannot look at pictures. Witlet reads the words in the picture into text on your Mac instead, as it does with documents, so you can still ask about them.',
           },
           {
             q: 'Are my pictures uploaded?',
@@ -886,7 +894,7 @@ export default {
           ['Chat', 'Runs on your Mac, including in airplane mode'],
           ['Account', 'None'],
           ['Stays on your Mac', 'Chats, documents, pictures, text sent from other apps and dictation'],
-          ['Uses the network for', 'Downloading the model you chose, and a small signed list of models at most once a day'],
+          ['Uses the network for', 'Downloading the model you chose, a small signed list of models at most once a day, and Help & Support when you use it'],
           ['Models come from', 'Hugging Face, pinned to a fixed version and checked after download'],
           ['Delete everything', 'Settings ▸ General ▸ Delete All Data, which offers to export your chats first'],
         ],
@@ -898,7 +906,7 @@ export default {
         faq: [
           {
             q: 'When does Witlet use the internet?',
-            a: 'To download a model you chose, and at most once a day, if you are online, to fetch a small signed list of models. That request sends nothing about you or your Mac. Links to the privacy policy, terms and support page open in your browser.',
+            a: 'To download a model you chose, and at most once a day, if you are online, to fetch a small signed list of models. That request sends nothing about you or your Mac. Links to the privacy policy, terms and support page open in your browser. Help & Support, once you open it, goes online to send your report and fetch replies.',
           },
           {
             q: 'How is this different from an online chatbot?',

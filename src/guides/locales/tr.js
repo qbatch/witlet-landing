@@ -85,6 +85,14 @@ export default {
         text: 'PDF’ler, Word dosyaları, hesap tabloları ve daha fazlasını ekleyin. Bunlar Mac’inizde okunur ve yanıtlar, alındıkları sayfayı gösterir.',
       },
       {
+        title: 'Yanıtları dosyalarınızda bulur',
+        text: 'Kitaplık’a klasör ekleyin ve hepsine birden soru sorun. Yanıtlar, alındıkları dosyayı ve yeri gösterir.',
+      },
+      {
+        title: 'Toplantı notları tutar',
+        text: 'Mac’inizde bir toplantı kaydedin. Durdurduğunuzda Witlet bir özet, kararlar ve yapılacaklar yazar.',
+      },
+      {
         title: 'Her uygulamadan yanıt verir',
         text: 'Metni seçip Servisler menüsünden Witlet’e Sor’u seçin ya da Kontrol-Option-Komut-Boşluk tuşlarına basın.',
       },
@@ -748,7 +756,7 @@ export default {
           },
           {
             q: 'Yalnızca metinle çalışan bir modelde ne olur?',
-            a: 'Yalnızca metinle çalışan bir model resimlere bakamaz. Yine de belgeleri okuyabilir, çünkü Witlet onları önce metne dönüştürür.',
+            a: 'Yalnızca metinle çalışan bir model resimlere bakamaz. Bunun yerine Witlet, belgelerde yaptığı gibi resimdeki sözcükleri Mac’inizde metne dönüştürür; böylece onlar hakkında yine soru sorabilirsiniz.',
           },
           {
             q: 'Resimlerim karşıya yükleniyor mu?',
@@ -878,7 +886,7 @@ export default {
           ['Sohbet', 'Uçak modu dahil, Mac’inizde çalışır'],
           ['Hesap', 'Yok'],
           ['Mac’inizde kalanlar', 'Sohbetler, belgeler, resimler, diğer uygulamalardan gönderilen metinler ve dikte'],
-          ['Ağı ne için kullanır', 'Seçtiğiniz modeli indirmek ve günde en fazla bir kez küçük, imzalı bir model listesi almak için'],
+          ['Ağı ne için kullanır', 'Seçtiğiniz modeli indirmek ve günde en fazla bir kez küçük, imzalı bir model listesi almak için; ayrıca kullandığınızda Yardım ve Destek için'],
           ['Modellerin kaynağı', 'Hugging Face; sabit bir sürüme bağlıdır ve indirildikten sonra denetlenir'],
           ['Her şeyi silme', 'Ayarlar ▸ Genel ▸ Tüm Verileri Sil; önce sohbetlerinizi dışa aktarmayı önerir'],
         ],
@@ -890,7 +898,7 @@ export default {
         faq: [
           {
             q: 'Witlet interneti ne zaman kullanır?',
-            a: 'Seçtiğiniz bir modeli indirmek için ve çevrimiçiyseniz günde en fazla bir kez, küçük ve imzalı bir model listesi almak için. Bu istek sizinle ya da Mac’inizle ilgili hiçbir şey göndermez. Gizlilik politikası, koşullar ve destek sayfası bağlantıları tarayıcınızda açılır.',
+            a: 'Seçtiğiniz bir modeli indirmek için ve çevrimiçiyseniz günde en fazla bir kez, küçük ve imzalı bir model listesi almak için. Bu istek sizinle ya da Mac’inizle ilgili hiçbir şey göndermez. Gizlilik politikası, koşullar ve destek sayfası bağlantıları tarayıcınızda açılır. Yardım ve Destek, siz açtığınızda bildiriminizi göndermek ve yanıtları almak için çevrimiçi olur.',
           },
           {
             q: 'Bunun çevrimiçi bir sohbet robotundan farkı ne?',

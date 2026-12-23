@@ -72,13 +72,16 @@ export function llms(pages) {
     .join('\n\n');
   return `# ${config.productName}
 
-> ${config.productName} (${config.appStoreName} on the Mac App Store) is a Mac app from ${config.companyName}. It checks the Mac, shows which AI models fit, downloads one, and runs it on the Mac. After the download, chat works offline, and chats, documents, pictures and dictation stay on the Mac. No account.
+> ${config.productName} (${config.appStoreName} on the Mac App Store) is a Mac app from ${config.companyName}. It checks the Mac, shows which AI models fit, downloads one, and runs it on the Mac. After the download, chat works offline, and chats, files, pictures, meeting recordings and dictation stay on the Mac. No account.
 
-- Platform: macOS only. Needs ${req.chip} and ${req.os}. Intel Macs are not supported.
+- Platform: ${config.mobileLive ? `macOS, iOS and iPadOS. On a Mac it needs ${req.chip} and ${req.os}; on iPhone and iPad, ${req.mobileOs}.` : `macOS only. Needs ${req.chip} and ${req.os}.`} Intel Macs are not supported.
 - Memory: ${req.minMemory} runs small models; ${req.recommendedMemory} or more is more comfortable.
 - Price: free to download on the Mac App Store: ${config.appStore}
 - Models: downloaded from Hugging Face, pinned to a fixed version and checked. The model pages below list each one with its download size, memory need and licence.
 - Documents it reads on the Mac: PDF (scanned pages too), Word (.docx, .doc), RTF, HTML, Markdown, plain text, source code, JSON, Excel (.xlsx), CSV and TSV. Up to 3 per message, 25 MB each. It cannot read Numbers files or the older .xls format.
+- Library: indexes the text of folders you add, on the Mac. Search as you type, or ask a question and get an answer that cites the file and the place in it.
+- Meetings: records from the microphone, turns speech into text on the Mac, and writes a summary, decisions and action items with times. It does not record system audio.
+- Also: tables from pictures (CSV, Excel), your own assistants, projects, Shortcuts, Spotlight and Siri actions, Quick Ask from any app, and an optional local server with an OpenAI-compatible API.
 - It does not browse the web, and answers can be wrong.
 - Guide pages exist in ${locales.length} languages: ${locales.map((locale) => locale.name).join(', ')}. Facts on model pages come from the catalog the app uses.
 

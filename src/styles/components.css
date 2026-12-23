@@ -184,17 +184,14 @@
   line-height: 1.45;
 }
 
+/* As in the app: a faint fill for the person's words, and none for the answer. */
 .bubble--you {
   margin-left: auto;
-  background: var(--ink);
-  color: var(--bg);
-  border-bottom-right-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
 .bubble--ai {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  box-shadow: 0 0 0 1px var(--line) inset;
-  border-bottom-left-radius: 6px;
+  padding-inline: 2px;
 }
 
 .offline-badge {
@@ -203,8 +200,8 @@
   gap: 6px;
   padding: 3px 9px 3px 7px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--fit-soft);
+  color: var(--fit);
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.01em;
@@ -229,6 +226,11 @@
 .type-live {
   position: absolute;
   inset: 0;
+}
+
+/* The live text lies over the ghost, so it needs the bubble's own padding. */
+.bubble > .type-live {
+  padding: inherit;
 }
 
 .type.is-typing .type-live::after {

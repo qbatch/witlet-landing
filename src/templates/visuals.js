@@ -7,7 +7,7 @@ import { config } from '../config.js';
 import { content, jobs } from '../content.js';
 import { appWindow } from '../components/appWindow.js';
 import { esc, typewriterMarkup } from '../lib/dom.js';
-import { icon } from './icons.js';
+import { icon, waveform } from './icons.js';
 
 /* ---------- Scene 1: hero, Mac check → recommended models ---------- */
 
@@ -164,6 +164,53 @@ export function journeyWindow() {
     .map((markup, i) => markup.replace('<div class="pane ', `<div data-pane="${i}" class="${i === all.length - 1 ? 'is-active ' : ''}pane `))
     .join('')}</div>`;
   return appWindow({ title: config.productName, body, className: 'journey-window' });
+}
+
+/* ---------- Features: one small illustration each ---------- */
+
+const highlightVisuals = {
+  library: (v) => `
+    <div class="hl-chat">
+      <p class="bubble bubble--you">${esc(v.question)}</p>
+      <p class="bubble bubble--ai">${esc(v.answer)} <sup class="hl-cite">1</sup></p>
+      <p class="hl-sources">${v.sources
+        .map((s) => `<span class="hl-source"><b>${s.n}</b>${icon.doc()}<span>${esc(s.file)}</span><em>${esc(s.place)}</em></span>`)
+        .join('')}</p>
+    </div>`,
+
+  meetings: (v) => `
+    <div class="hl-meeting">
+      <p class="hl-rec">${waveform('hl-wave')}${esc(v.name)}<span class="hl-time">${esc(v.time)}</span></p>
+      <p class="hl-heading">${esc(v.heading)}</p>
+      <ul>${v.actions
+        .map((a) => `<li class="${a.done ? 'is-done' : ''}"><span class="hl-tick">${a.done ? icon.check() : ''}</span><span>${esc(a.text)}</span><span class="hl-at">${esc(a.at)}</span></li>`)
+        .join('')}</ul>
+    </div>`,
+
+  tables: (v) => `
+    <div class="hl-table">
+      <div class="hl-grid">${v.rows
+        .flatMap((row, r) => row.map((cell, c) => `<span class="${r === 0 ? 'is-head' : ''}${r === v.unsure[0] && c === v.unsure[1] ? ' is-unsure' : ''}">${esc(cell)}</span>`))
+        .join('')}</div>
+      <p class="hl-actions">${v.actions.map((a) => `<span>${esc(a)}</span>`).join('')}</p>
+    </div>`,
+
+  shortcuts: (v) => `
+    <div class="hl-spotlight">
+      <p class="hl-query">${icon.search()}<span>${esc(v.query)}</span></p>
+      ${v.results.map((r, i) => `<p class="hl-result${i === 0 ? ' is-active' : ''}">${waveform('hl-result-mark')}<span>${esc(r)}</span></p>`).join('')}
+    </div>`,
+
+  assistants: (v) => `
+    <div class="hl-assistant">
+      <span class="hl-assistant-icon">${icon.pillar('speech')}</span>
+      <p><b>${esc(v.name)}</b><span>${esc(v.note)}</span></p>
+      <span class="hl-share">${icon.share()}${esc(v.action)}</span>
+    </div>`,
+};
+
+export function highlightVisual(item) {
+  return highlightVisuals[item.id](item.visual);
 }
 
 /* ---------- Scene 5: privacy, airplane mode ---------- */

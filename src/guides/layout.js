@@ -23,7 +23,7 @@ export function softwareApplication(locale = defaultLocale) {
     alternateName: config.appStoreName,
     description: locale.home.description,
     applicationCategory: 'ProductivityApplication',
-    operatingSystem: 'macOS 14 or later',
+    operatingSystem: config.mobileLive ? 'macOS 14 or later, iOS 17 or later, iPadOS 17 or later' : 'macOS 14 or later',
     processorRequirements: 'Apple silicon (M1 or newer)',
     memoryRequirements: '8 GB',
     url: `${config.siteUrl}${pathFor(locale, 'home')}`,
@@ -158,8 +158,8 @@ export function renderDocument(page, all, href, assets) {
     ${page.noindex ? '' : structuredData(page, all)}
     <link rel="icon" href="${esc(href('/favicon.png'))}" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="${esc(href('/apple-touch-icon.png'))}" />
-    <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0b0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafbff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090b17" media="(prefers-color-scheme: dark)" />
     <script>document.documentElement.classList.add('js');</script>
     ${assets}
   </head>

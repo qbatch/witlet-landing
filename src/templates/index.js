@@ -6,7 +6,7 @@
  */
 import { article } from './article.js';
 import { footer, head, header, skipLink } from './chrome.js';
-import { demo, download, faq, hero, included, journey, personas, pillars, privacy, problem } from './sections.js';
+import { demo, download, faq, hero, highlights, included, journey, personas, pillars, privacy, problem } from './sections.js';
 import { setPageContext } from './site.js';
 
 export const regions = {
@@ -17,6 +17,7 @@ export const regions = {
   problem,
   journey,
   demo,
+  highlights,
   pillars,
   included,
   privacy,

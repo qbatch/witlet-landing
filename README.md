@@ -1,14 +1,14 @@
 # Witlet — landing page
 
-Marketing site for **Witlet** (**Witlet: Private AI Assistant** on the Mac App Store), a native macOS app. It checks the Mac, shows
+Marketing site for **Witlet** (**Witlet: Private Local AI Chat** on the Mac App Store), a native macOS app. It checks the Mac, shows
 which private offline models fit the job you want, and sets one up. Chats,
-documents, pictures and dictation stay on the Mac, and Quick Ask works from
+files, pictures, meeting recordings and dictation stay on the Mac, and Quick Ask works from
 any app. There is no account and no in-app
 subscription.
 
 Vite + vanilla JavaScript. One runtime dependency: `gsap` (ScrollTrigger included).
-No CSS framework, no images/videos/Lottie, no web fonts. Every graphic is HTML,
-CSS or inline SVG.
+No CSS framework, no videos/Lottie, no web fonts. Every graphic is HTML, CSS or
+inline SVG, except the app icon.
 
 ## Quick start
 
@@ -30,7 +30,8 @@ witlet-landing/
 ├── .env.example              # VITE_WAITLIST_ENDPOINT, VITE_BASE_PATH
 ├── public/
 │   ├── favicon.png           # Witlet mark, 64 px (from the Mac app's Branding/witlet)
-│   ├── apple-touch-icon.png  # Witlet app icon tile, 180 px
+│   ├── apple-touch-icon.png  # the square icon artwork, 180 px (iOS rounds it)
+│   ├── witlet-icon.png       # app icon tile, 256 px: hero and download section
 │   ├── witlet-mark.png       # header and footer logo, 128 px
 │   └── og-image.png          # share image, 1200×630 (scripts/og)
 └── src/
@@ -84,7 +85,9 @@ witlet-landing/
 | Any words on the page (headlines, FAQ, form messages, meta description) | `src/content.js` |
 | Job cards (used by the journey and the demo) | `jobs` in `src/content.js` |
 | Demo outcomes per memory size/job | `src/data/demo.js` |
-| Colours, type sizes, spacing, shadows, easing | `src/styles/tokens.css` |
+| Colours, type sizes, spacing, shadows, easing | `src/styles/tokens.css` (`accent` = actions, `fit` = fits or private, `brand` = the icon's colours) |
+| What's live: "Coming soon" for iPhone, iPad and Voice Mode | `mobileLive` in `src/config.js` |
+| Logo files | copied from the app repo's `Branding/witlet`; the list is in its `Branding/README.md` |
 
 Copy edits restart the dev server automatically (the content files are
 dependencies of `vite.config.js`). Copy rules: plain, warm English; no
@@ -114,7 +117,7 @@ Rules for these pages:
 
 - **Only what the live app does.** Pages describe the version on the Mac App Store. When a
   release goes live, check `docs/CHANGELOG.md` in the app repo and add or change pages then,
-  not before.
+  not before. On the home page, features of the next version may appear marked "Coming soon".
 - **Model facts are never typed by hand.** After the app's catalog changes, run
   `npm run models -- <path to the app's Resources/catalog.json> <YYYY-MM-DD>` and rebuild. Pages
   show that date as "Facts checked".
@@ -239,6 +242,8 @@ off-screen. Each scene has an `sr-only` text description; illustrations are
 
 - [ ] Mac App Store URL → `config.appStore` (the download section tells people to search until this is set).
 - [ ] Support email → `config.supportEmail` (the support page shows it when set).
+- [ ] Privacy policy: say how long support reports are kept, and give an email address for privacy requests.
+- [ ] When 1.2.0 is live: set `config.mobileLive` to true, rebuild and read the home page through.
 - [ ] Have the privacy policy and terms reviewed before the App Store submission.
 - [ ] Review the illustrative numbers: hero gauges (16 GB, 212 GB free) and the model sizes in the hero and journey ("About 2/3/4 GB"). The demo's memory split in `src/data/demo.js` is shared with the Mac app and must stay in lockstep with it.
 - [ ] Run Lighthouse (target 95+ for Performance, Accessibility, SEO) and a VoiceOver pass.

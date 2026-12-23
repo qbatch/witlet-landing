@@ -5,9 +5,9 @@ import { accordionMarkup } from '../components/accordion.js';
 import { segmentedMarkup } from '../components/segmented.js';
 import { defaultJob, defaultMemory, formatGb, getEstimate, getShortlist, memorySizes, shortlistCell } from '../data/demo.js';
 import { esc } from '../lib/dom.js';
-import { icon } from './icons.js';
+import { appIcon, icon, waveform } from './icons.js';
 import { pageHref } from './site.js';
-import { heroVisual, jargonVisual, journeyWindow, privacyWindow } from './visuals.js';
+import { heroVisual, highlightVisual, jargonVisual, journeyWindow, privacyWindow } from './visuals.js';
 
 const sectionHead = ({ eyebrow, title }, id, { lead = '', center = false, extra = '' } = {}) => `
   <header class="section-head${center ? ' section-head--center' : ''}">
@@ -23,6 +23,7 @@ export function hero() {
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="container hero-inner">
       <div class="hero-copy">
+        ${appIcon(pageHref('/witlet-icon.png'), 'hero-icon hero-rise')}
         <p class="eyebrow hero-rise">${esc(h.eyebrow)}</p>
         <h1 id="hero-title" class="hero-title hero-rise" style="--i:1">${esc(h.title)}</h1>
         <p class="lead hero-sub hero-rise" style="--i:2">${esc(h.subtitle)}</p>
@@ -198,11 +199,48 @@ function shortlistTable() {
     </div>`;
 }
 
+/** The big features. Illustrations are decorative: the text beside each says the same thing. */
+export function highlights() {
+  const h = content.highlights;
+  const up = h.upcoming;
+  return `
+    <div class="container">
+      ${sectionHead(h, 'features-title', { lead: h.intro })}
+      <ul class="highlights" role="list">
+        ${h.items
+          .map(
+            (item, i) => `
+          <li class="highlight highlight--${item.id} card" data-reveal style="--i:${i % 3}">
+            <div class="highlight-stage" aria-hidden="true">${highlightVisual(item)}</div>
+            <div class="highlight-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></div>
+          </li>`,
+          )
+          .join('')}
+      </ul>
+      <ul class="upcoming" role="list">
+        ${up.items
+          .map(
+            (item, i) => `
+          <li class="upcoming-item" data-reveal style="--i:${i}">
+            <span class="upcoming-mark" aria-hidden="true">${item.id === 'voice' ? waveform() : icon.phone()}</span>
+            <div>
+              <span class="upcoming-badge">${esc(up.badge)}</span>
+              <h3>${esc(item.title)}</h3>
+              <p>${esc(item.text)}</p>
+            </div>
+          </li>`,
+          )
+          .join('')}
+      </ul>
+      <p class="footnote muted" data-reveal>${esc(h.illustration)}</p>
+    </div>`;
+}
+
 export function pillars() {
   const p = content.pillars;
   return `
     <div class="container">
-      ${sectionHead(p, 'features-title')}
+      ${sectionHead(p, 'why-title')}
       <ul class="pillars-grid" role="list">
         ${p.items
           .map(
@@ -305,8 +343,10 @@ export function download() {
     ? `<a class="btn btn-primary btn-lg" href="${esc(config.appStore)}">${esc(d.storeCta)}</a>`
     : `<p class="download-fallback">${esc(d.storeFallback)}</p>`;
   return `
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container cta-inner">
+      <div class="cta-panel">
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+      ${appIcon(pageHref('/witlet-icon.png'), 'cta-icon')}
       ${sectionHead(d, 'download-title', { lead: d.text, center: true })}
       <div class="download-card card" data-reveal style="--i:3">
         <ul class="download-points" role="list">
@@ -314,6 +354,7 @@ export function download() {
         </ul>
         ${store}
         <p class="form-note"><a href="${esc(pageHref(config.links.support))}">${esc(d.support)}</a></p>
+      </div>
       </div>
     </div>`;
 }
