@@ -262,7 +262,7 @@ function build(locale, href) {
   }
 
   /* Features */
-  for (const feature of features) {
+  for (const [index, feature] of features.entries()) {
     const item = L.features.items[feature];
     add({
       key: `features/${feature}`,
@@ -277,7 +277,8 @@ function build(locale, href) {
         section(L.chrome.howTitle, stepsList(item.steps)),
       ],
       faq: item.faq,
-      related: features.filter((other) => other !== feature).map((other) => `features/${other}`),
+      // Starts after this feature, so that every feature is linked from some of the others.
+      related: [...features.slice(index + 1), ...features.slice(0, index)].map((other) => `features/${other}`),
     });
   }
 

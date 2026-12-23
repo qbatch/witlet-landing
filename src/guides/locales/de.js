@@ -778,6 +778,179 @@ export default {
           },
         ],
       },
+      tables: {
+        label: 'Tabellen aus Bildern',
+        metaTitle: 'Tabelle aus einem Bild in Excel umwandeln am Mac — Witlet',
+        description:
+          'Witlet für Mac findet die Tabelle in einem Foto oder Bildschirmfoto. Prüfe und korrigiere sie, dann kopiere sie oder sichere sie als CSV oder Excel.',
+        title: 'Aus dem Bild einer Tabelle eine Tabelle zum Bearbeiten machen',
+        intro:
+          'Gib Witlet ein Foto oder Bildschirmfoto einer gedruckten Tabelle, und es zeigt die Tabelle als Raster neben dem Bild. Prüfe sie, korrigiere, was nicht stimmt, und kopiere sie oder sichere sie als Datei. Das Bild bleibt auf deinem Mac.',
+        rows: [
+          ['Startet mit', '„Tabelle extrahieren“ bei einem Bild im Chat oder Ablage ▸ Tabelle aus Bild extrahieren'],
+          ['Liest', 'Gedruckten Text, keine Handschrift und keine Diagramme'],
+          ['Unsichere Zellen', 'Sind eingefärbt, damit du sie zuerst prüfen kannst'],
+          ['Du kannst ändern', 'Jede Zelle, die Zeilen und Spalten und ob die erste Zeile eine Kopfzeile ist'],
+          ['Kopieren', 'Als Tabelle für Numbers, Excel oder Pages oder als Markdown'],
+          ['Sichern als', 'CSV oder Excel'],
+          ['Hochgeladen', 'Nie. Die Tabelle wird auf deinem Mac gefunden.'],
+        ],
+        steps: [
+          'Klicke bei gedrückter Control-Taste auf ein Bild im Nachrichtenfeld oder in einem Chat und wähle „Tabelle extrahieren“. Für ein Bild in einer Datei wählst du Ablage ▸ Tabelle aus Bild extrahieren.',
+          'Vergleiche das Raster mit dem Bild und fang bei den eingefärbten Zellen an. Mit einem Doppelklick korrigierst du eine Zelle.',
+          'Füge bei Bedarf Zeilen und Spalten hinzu oder entferne sie, und gib an, ob die erste Zeile eine Kopfzeile ist.',
+          'Kopiere die Tabelle mit Befehl-C, sichere sie als CSV oder Excel, oder wähle „Zu dieser Tabelle fragen“, um im Chat danach zu fragen.',
+        ],
+        faq: [
+          {
+            q: 'Wie genau ist das?',
+            a: 'Es können Fehler vorkommen. Witlet kann ein Zeichen falsch lesen, zum Beispiel O statt 0, zwei Spalten verbinden oder eine teilen. Vergleiche das Raster mit dem Bild, bevor du dich darauf verlässt.',
+          },
+          {
+            q: 'Brauche ich ein Modell, das Bilder sehen kann?',
+            a: 'Nein. Die Tabelle wird per Texterkennung auf deinem Mac gefunden, nicht vom Modell.',
+          },
+          {
+            q: 'Wie lange dauert es?',
+            a: 'Meist ein paar Sekunden. Während Witlet eine Antwort schreibt, kann es deutlich länger dauern, und das Fenster sagt das auch.',
+          },
+          {
+            q: 'Was, wenn Witlet keine Tabelle findet?',
+            a: 'Dann sagt es das und bietet dir stattdessen den Text im Bild an.',
+          },
+        ],
+      },
+      library: {
+        label: 'Bibliothek',
+        metaTitle: 'Eigene Dateien offline durchsuchen und befragen am Mac — Witlet',
+        description:
+          'Füge in Witlet für Mac Ordner zur Bibliothek hinzu, durchsuche den Text ihrer Dateien und stell Fragen dazu. Antworten nennen Datei und Stelle.',
+        title: 'Deine Ordner durchsuchen und ihnen Fragen stellen',
+        intro:
+          'Füge der Bibliothek Ordner hinzu, und Witlet liest den Text ihrer Dateien auf deinem Mac. Danach kannst du alle beim Tippen durchsuchen oder im Chat eine Frage stellen. Die Antwort zeigt, aus welchen Dateien sie stammt.',
+        rows: [
+          ['Einrichten', 'Einstellungen ▸ Bibliothek ▸ Ordner hinzufügen'],
+          ['Liest', 'PDF, Word, RTF, Text, Markdown, Code, HTML, Excel und CSV sowie den Text in Bildern'],
+          ['Suchen', 'Ablage ▸ Bibliothek durchsuchen (Umschalt-Befehl-F)'],
+          ['Fragen', 'Die Büchertaste im Nachrichtenfeld: „Meine Bibliothek“ oder ein einzelner Ordner'],
+          ['Antworten zeigen', 'Nummerierte Quellen, jeweils mit der Datei und der Stelle darin'],
+          [
+            'Ausgelassen',
+            'Unter anderem Dateien über 25 MB, passwortgeschützte Dateien und iCloud-Dateien, die nicht auf deinem Mac sind. „Übersprungene Dateien zeigen“ nennt für jede den Grund.',
+          ],
+          ['Deine Dateien', 'Werden nie geändert und nie hochgeladen'],
+        ],
+        steps: [
+          'Öffne Witlet ▸ Einstellungen ▸ Bibliothek, klicke auf „Ordner hinzufügen“ und wähle einen Ordner. Witlet liest seine Dateien im Hintergrund.',
+          'Um etwas zu finden, wähle Ablage ▸ Bibliothek durchsuchen (Umschalt-Befehl-F) und tippe los. Wähle ein Ergebnis, um den Text rund um den Treffer zu sehen.',
+          'Um eine Frage zu stellen, klicke im Nachrichtenfeld auf die Büchertaste, wähle „Meine Bibliothek“ oder einen Ordner und sende deine Frage.',
+          'Klicke unter der Antwort auf eine Quelle, um die zugehörige Textstelle zu lesen. Von dort kannst du die Datei öffnen.',
+        ],
+        faq: [
+          {
+            q: 'Was passiert, wenn sich meine Dateien ändern?',
+            a: 'Solange Witlet geöffnet ist, wird eine Datei, die du hinzufügst, bearbeitest, umbenennst oder löschst, ein paar Sekunden später in der Bibliothek aktualisiert. Änderungen aus der Zeit, in der Witlet geschlossen war, werden beim nächsten Öffnen nachgeholt.',
+          },
+          {
+            q: 'Was, wenn die Antwort nicht in meinen Dateien steht?',
+            a: 'Wenn in der Bibliothek nichts passt, sagt Witlet das, statt das Modell aus dem Gedächtnis antworten zu lassen. Du kannst dann „Ohne Bibliothek fragen“ wählen.',
+          },
+          {
+            q: 'Findet sie denselben Gedanken in anderen Worten?',
+            a: 'Ja, mit einem weiteren Download von 252 MB, den du unter Einstellungen ▸ Bibliothek ▸ Suche nach Bedeutung findest. Witlet findet dann auch Stellen, die dasselbe mit anderen Worten oder in einer anderen Sprache sagen. Deine Dateien werden weiterhin nur auf deinem Mac gelesen.',
+          },
+          {
+            q: 'Kann die Bibliothek Notizen oder Mail lesen?',
+            a: 'Nicht direkt. Exportiere eine Notiz als PDF oder sichere eine E-Mail als formatierten oder reinen Text in einen Ordner, der in deiner Bibliothek ist.',
+          },
+        ],
+      },
+      meetings: {
+        label: 'Meetings',
+        metaTitle: 'Meetings offline aufnehmen und transkribieren am Mac — Witlet',
+        description:
+          'Nimm in Witlet für Mac ein Meeting auf und sieh die Wörter, während sie erkannt werden. Transkript und Notizen entstehen auf deinem Mac.',
+        title: 'Ein Meeting aufnehmen und Notizen auf deinem Mac erhalten',
+        intro:
+          'Witlet nimmt ein Meeting oder eine Sprachnotiz über das Mikrofon auf und zeigt die Wörter, während sie erkannt werden. Wenn du stoppst, schreibt das Modell auf deinem Mac die Notizen. Aufnahme, Transkript und Notizen bleiben auf deinem Mac.',
+        rows: [
+          ['Startet mit', 'Ablage ▸ Neue Aufnahme oder Control-Befehl-R'],
+          ['Nimmt auf', 'Das Mikrofon. Der Ton anderer Apps wird nicht aufgenommen.'],
+          ['Transkript', 'Nur auf deinem Mac erkannt'],
+          [
+            'Notizen',
+            'Zusammenfassung, Kernpunkte, Entscheidungen, Aufgaben zum Abhaken und offene Fragen, jeweils mit dem Zeitpunkt, zu dem es gesagt wurde',
+          ],
+          ['Export', 'Markdown, PDF oder reiner Text oder „Notizen kopieren“'],
+          ['Platzbedarf', 'Etwa 30 MB pro Stunde'],
+          ['Löschen', 'Nur die Aufnahme oder das ganze Meeting'],
+          ['Berechtigungen', 'macOS fragt beim ersten Mal nach Mikrofon und Spracherkennung'],
+        ],
+        steps: [
+          'Wähle Ablage ▸ Neue Aufnahme oder drücke Control-Befehl-R. Erlaube beim ersten Mal Mikrofon und Spracherkennung, wenn macOS fragt.',
+          'Sprecht. Die Wörter erscheinen, während sie erkannt werden, und du kannst jederzeit pausieren.',
+          'Drücke noch einmal Control-Befehl-R, um zu stoppen. Das Modell, das dein Chat verwendet, schreibt dann die Notizen.',
+          'Klicke in den Notizen oder im Transkript auf eine Zeit, um die Aufnahme ab dort abzuspielen. Die Notizen können falsch sein: Prüfe sie und bearbeite, was nicht stimmt.',
+          'Exportiere das Meeting, oder wähle „Zu diesem Meeting fragen“, um im Chat danach zu fragen.',
+        ],
+        faq: [
+          {
+            q: 'Kann Witlet beide Seiten eines Anrufs aufnehmen?',
+            a: 'Es nimmt nur auf, was das Mikrofon hört. Gib den Anruf über die Lautsprecher deines Mac wieder, dann hört es beide Seiten. Mit Kopfhörern bist nur du zu hören.',
+          },
+          {
+            q: 'Brauche ich eine Erlaubnis, um andere aufzunehmen?',
+            a: 'Je nachdem, wo du bist, müssen andere der Aufnahme zustimmen. Witlet erinnert dich bei der ersten Aufnahme daran.',
+          },
+          {
+            q: 'Wird die Aufnahme irgendwohin gesendet?',
+            a: 'Nein. Die Sprache wird auf deinem Mac erkannt, und die Notizen werden dort geschrieben. Wenn macOS für deine Sprache das Sprachmodell von Apple braucht, fragt Witlet vor diesem einmaligen Download.',
+          },
+          {
+            q: 'Was, wenn Witlet während der Aufnahme beendet wird?',
+            a: 'Nur die letzten Augenblicke gehen verloren. Wenn du „Meetings“ das nächste Mal öffnest, ist die Aufnahme als wiederhergestellt aufgeführt, und mit „Aufnahme transkribieren“ entsteht ihr Transkript neu.',
+          },
+        ],
+      },
+      shortcuts: {
+        label: 'Kurzbefehle, Spotlight und Siri',
+        metaTitle: 'Offline-KI in Kurzbefehlen, Spotlight und Siri am Mac — Witlet',
+        description:
+          'Nutze Witlet in der App „Kurzbefehle“ auf dem Mac: Fragen stellen, Text zusammenfassen, zu Dateien fragen. Auch in Spotlight und mit Siri.',
+        title: 'Witlet in Kurzbefehlen, Spotlight und Siri verwenden',
+        intro:
+          'Witlet bringt eigene Aktionen in die App „Kurzbefehle“ mit. So kann ein Kurzbefehl das Modell auf deinem Mac fragen und die Antwort im nächsten Schritt verwenden. Einige davon gibt es auch in Spotlight und mit Siri, ganz ohne eigenen Kurzbefehl.',
+        rows: [
+          ['Witlet fragen', 'Stellt eine Frage, auf Wunsch mit einem Assistenten und etwas Text'],
+          ['Schnellaktion ausführen', 'Zusammenfassen, Erklären, Kernpunkte oder Antwort entwerfen, für einen Text'],
+          ['Witlet zu Dateien fragen', 'Bis zu 3 Dokumente und eine Frage, oder eine Zusammenfassung, wenn du die Frage leer lässt'],
+          ['Außerdem in Kurzbefehlen', '„Quick Ask öffnen“, „Neuer Chat“ und „Aufnahme starten“'],
+          ['In Spotlight und Siri', '„Witlet fragen“, „Schnellaktion ausführen“, „Quick Ask öffnen“ und „Aufnahme starten“'],
+          ['Länge einer Antwort', 'Bis zu etwa 2.000 Zeichen'],
+          ['Antworten entstehen', 'Nur auf deinem Mac'],
+        ],
+        steps: [
+          'Öffne die App „Kurzbefehle“ und erstelle einen neuen Kurzbefehl.',
+          'Suche unter den Aktionen nach Witlet und füge eine hinzu, zum Beispiel „Witlet fragen“.',
+          'Schreib die Frage, oder verwende Text aus einer früheren Aktion. Wähle einen Assistenten, wenn du möchtest.',
+          'Füge eine Aktion hinzu, die mit der Antwort weiterarbeitet und sie zum Beispiel in die Zwischenablage kopiert, und führe den Kurzbefehl aus.',
+          'Um ohne Kurzbefehl zu fragen, tippe „Witlet fragen“ in Spotlight oder sag es zu Siri.',
+        ],
+        faq: [
+          {
+            q: 'Muss Witlet geöffnet sein?',
+            a: 'Nein. „Witlet fragen“, „Schnellaktion ausführen“ und „Witlet zu Dateien fragen“ laufen, ohne das Fenster von Witlet zu öffnen, auch wenn Witlet nicht läuft. Die Einrichtung muss abgeschlossen und ein Modell geladen sein.',
+          },
+          {
+            q: 'Was, wenn Witlet gerade eine Antwort schreibt?',
+            a: 'Der Kurzbefehl wartet bis zu einer Minute. Er unterbricht nie eine Antwort im Chat oder in Quick Ask.',
+          },
+          {
+            q: 'Was passiert, wenn etwas nicht klappt?',
+            a: 'Der Kurzbefehl sagt in einfachen Worten, was los ist, zum Beispiel wenn das Modell fehlt, der Speicher knapp ist oder eine Datei nicht gelesen werden kann.',
+          },
+        ],
+      },
       export: {
         label: 'Teilen und exportieren',
         metaTitle: 'KI-Chat als Markdown, PDF oder Text exportieren — Witlet',
@@ -833,6 +1006,7 @@ export default {
           ['Einen wählen', 'Die Assistententaste in der Symbolleiste eines neuen Chats oder Wahl-Befehl-A'],
           ['Ausgangspunkt', 'Jeder Assistent, auch ein integrierter, lässt sich duplizieren'],
           ['Immer ergänzt', 'Die Sicherheitshinweise von Witlet'],
+          ['Weitergeben', 'Als kleine .witletassistant-Datei, über die Taste ⋯ in Einstellungen ▸ Assistenten'],
         ],
         steps: [
           'Öffne Witlet ▸ Einstellungen ▸ Assistenten und wähle „Neuer Assistent“.',
@@ -851,7 +1025,11 @@ export default {
           },
           {
             q: 'Verlassen meine Anweisungen meinen Mac?',
-            a: 'Nein. Assistenten werden zusammen mit deinen Chats auf deinem Mac gespeichert.',
+            a: 'Nein. Assistenten werden zusammen mit deinen Chats auf deinem Mac gespeichert. Einer verlässt ihn nur, wenn du ihn teilst oder exportierst.',
+          },
+          {
+            q: 'Kann ich einen Assistenten mit jemandem teilen?',
+            a: 'Ja. Klicke in Einstellungen ▸ Assistenten neben dem Assistenten auf die Taste ⋯ und wähle „Teilen“ oder „Exportieren“. Die Datei enthält nur Namen, Symbol und Anweisungen. Wer sie in Witlet öffnet, sieht das alles zuerst, und hinzugefügt wird der Assistent erst mit einem Klick auf „Assistenten hinzufügen“.',
           },
         ],
       },

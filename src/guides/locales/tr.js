@@ -764,6 +764,179 @@ export default {
           },
         ],
       },
+      tables: {
+        label: 'Resimlerden tablolar',
+        metaTitle: 'Mac’te resimdeki tabloyu Excel’e dönüştürme — Witlet',
+        description:
+          'Mac için Witlet, fotoğraf ya da ekran görüntüsündeki tabloyu bulup ızgara olarak gösterir. Denetleyin, düzeltin, kopyalayın, CSV ya da Excel kaydedin.',
+        title: 'Bir tablonun resmini hesap tablosuna dönüştürün',
+        intro:
+          'Witlet’e basılı bir tablonun fotoğrafını ya da ekran görüntüsünü verin; tabloyu resmin yanında bir ızgara olarak gösterir. Denetleyin, gerekeni düzeltin, sonra kopyalayın ya da dosya olarak kaydedin. Resim Mac’inizde kalır.',
+        rows: [
+          ['Nasıl başlar', 'Sohbetteki bir resimde Tabloyu Çıkar ya da Dosya ▸ Resimden Tablo Çıkar'],
+          ['Ne okur', 'Basılı metni; el yazısını ya da grafikleri okumaz'],
+          ['Emin olmadığı hücreler', 'Önce onları denetleyebilmeniz için renkli gösterilir'],
+          ['Neleri değiştirebilirsiniz', 'Her hücreyi, satır ve sütunları, ilk satırın başlık olup olmadığını'],
+          ['Kopyalama', 'Numbers, Excel ya da Pages için tablo olarak veya Markdown olarak'],
+          ['Kaydetme biçimi', 'CSV ya da Excel'],
+          ['Karşıya yükleme', 'Asla. Tablo Mac’inizde bulunur.'],
+        ],
+        steps: [
+          'Mesaj kutusundaki ya da sohbetteki bir resmi Kontrol tuşuna basarak tıklayın ve Tabloyu Çıkar’ı seçin. Resim bir dosyadaysa Dosya ▸ Resimden Tablo Çıkar’ı seçin.',
+          'Renkli hücrelerden başlayarak ızgarayı resimle karşılaştırın. Bir hücreyi düzeltmek için çift tıklayın.',
+          'Gerekirse satır ve sütun ekleyin ya da silin ve ilk satırın başlık olup olmadığını belirtin.',
+          'Tabloyu Komut-C ile kopyalayın, CSV ya da Excel olarak kaydedin veya sohbette soru sormak için Bu Tablo Hakkında Sor’u seçin.',
+        ],
+        faq: [
+          {
+            q: 'Ne kadar doğru?',
+            a: 'Hata yapabilir. Bir karakteri yanlış okuyabilir (örneğin 0 yerine O), iki sütunu birleştirebilir ya da birini bölebilir. Güvenmeden önce ızgarayı resimle karşılaştırın.',
+          },
+          {
+            q: 'Resimleri görebilen bir model gerekir mi?',
+            a: 'Hayır. Tabloyu model değil, Mac’inizdeki metin tanıma bulur.',
+          },
+          {
+            q: 'Ne kadar sürer?',
+            a: 'Genellikle birkaç saniye. Witlet bir yanıt yazarken çok daha uzun sürebilir ve pencere bunu söyler.',
+          },
+          {
+            q: 'Witlet tablo bulamazsa ne olur?',
+            a: 'Bunu söyler ve onun yerine resimdeki metni sunar.',
+          },
+        ],
+      },
+      library: {
+        label: 'Kitaplık',
+        metaTitle: 'Mac’te dosyalarınızda çevrimdışı arayın ve sorun — Witlet',
+        description:
+          'Mac için Witlet’te Kitaplığa klasör ekleyin, dosyalarınızın metninde arama yapın ve onlara soru sorun. Yanıtlar dosyayı ve yerini gösterir.',
+        title: 'Klasörlerinizde arayın ve onlara soru sorun',
+        intro:
+          'Kitaplığa klasör ekleyin; Witlet dosyalarındaki metni Mac’inizde okur. Ardından siz yazarken hepsinde arama yapabilir ya da sohbette bir soru sorup hangi dosyalardan geldiğini gösteren bir yanıt alabilirsiniz.',
+        rows: [
+          ['Nerede ayarlanır', 'Ayarlar ▸ Kitaplık ▸ Klasör Ekle'],
+          ['Ne okur', 'PDF, Word, RTF, metin, Markdown, kod, HTML, Excel ve CSV dosyaları ile resimlerdeki metin'],
+          ['Arama', 'Dosya ▸ Kitaplıkta Ara (Shift-Komut-F)'],
+          ['Soru sorma', 'Mesaj kutusundaki kitaplar düğmesi: Kitaplığım ya da tek bir klasör'],
+          ['Yanıtların gösterdiği', 'Numaralı kaynaklar; her birinde dosya ve dosyadaki yeri'],
+          [
+            'Dışarıda kalanlar',
+            'Diğerlerinin yanı sıra 25 MB’tan büyük dosyalar, parola korumalı dosyalar ve Mac’inizde bulunmayan iCloud dosyaları. Atlanan Dosyaları Göster her birinin nedenini söyler.',
+          ],
+          ['Dosyalarınız', 'Asla değiştirilmez ve karşıya yüklenmez'],
+        ],
+        steps: [
+          'Witlet ▸ Ayarlar ▸ Kitaplık’ı açın, Klasör Ekle’yi tıklayın ve bir klasör seçin. Witlet dosyalarını arka planda okur.',
+          'Bir şey bulmak için Dosya ▸ Kitaplıkta Ara’yı (Shift-Komut-F) seçin ve yazın. Eşleşmenin çevresindeki metni görmek için bir sonuç seçin.',
+          'Soru sormak için mesaj kutusundaki kitaplar düğmesini tıklayın, Kitaplığım’ı ya da bir klasörü seçin ve sorunuzu gönderin.',
+          'Yanıtın geldiği bölümü okumak için altındaki bir kaynağı tıklayın. Dosyayı oradan açabilirsiniz.',
+        ],
+        faq: [
+          {
+            q: 'Dosyalarım değişince ne olur?',
+            a: 'Witlet açıkken eklediğiniz, düzenlediğiniz, adını değiştirdiğiniz ya da sildiğiniz bir dosya birkaç saniye sonra Kitaplıkta güncellenir. Witlet kapalıyken yapılan değişiklikler bir sonraki açılışta işlenir.',
+          },
+          {
+            q: 'Yanıt dosyalarımda yoksa ne olur?',
+            a: 'Kitaplıkta eşleşen bir şey yoksa Witlet, modelin ezberden yanıt vermesine izin vermek yerine bunu söyler. O zaman Kitaplık Olmadan Sor’u seçebilirsiniz.',
+          },
+          {
+            q: 'Aynı fikri başka sözcüklerle bulabilir mi?',
+            a: 'Evet, Ayarlar ▸ Kitaplık ▸ Anlama Göre Arama bölümünde sunulan 252 MB’lık bir indirmeyle. Witlet o zaman aynı şeyi başka sözcüklerle ya da başka bir dilde söyleyen bölümleri de bulur. Dosyalarınız yine yalnızca Mac’inizde okunur.',
+          },
+          {
+            q: 'Kitaplık, Notlar’ı ya da Mail’i okuyabilir mi?',
+            a: 'Doğrudan okuyamaz. Bir notu PDF olarak dışa aktarın ya da bir e-postayı zengin metin veya düz metin olarak, Kitaplığınızda bulunan bir klasöre kaydedin.',
+          },
+        ],
+      },
+      meetings: {
+        label: 'Toplantılar',
+        metaTitle: 'Mac’te toplantıları çevrimdışı kaydetme ve yazıya dökme — Witlet',
+        description:
+          'Mac için Witlet’te toplantı kaydedin ve sözcükleri duyuldukça görün. Metin dökümü ve notlar Mac’inizde hazırlanır ve orada kalır.',
+        title: 'Toplantı kaydedin, notları Mac’inizde alın',
+        intro:
+          'Witlet bir toplantıyı ya da sesli notu mikrofondan kaydeder ve sözcükleri duyuldukça gösterir. Durdurduğunuzda Mac’inizdeki model notları yazar. Kayıt, metin dökümü ve notlar Mac’inizde kalır.',
+        rows: [
+          ['Nasıl başlar', 'Dosya ▸ Yeni Kayıt ya da Kontrol-Komut-R'],
+          ['Ne kaydeder', 'Mikrofonu. Diğer uygulamaların çaldığı ses kaydedilmez.'],
+          ['Metin dökümü', 'Yalnızca Mac’inizde tanınır'],
+          [
+            'Notlar',
+            'Özet, önemli noktalar, kararlar, işaretlenebilen yapılacaklar ve açık sorular; her birinde söylendiği zaman',
+          ],
+          ['Dışa aktarma', 'Markdown, PDF ya da düz metin veya Notları Kopyala'],
+          ['Gereken alan', 'Saatte yaklaşık 30 MB'],
+          ['Silme', 'Yalnızca kayıt ya da toplantının tamamı'],
+          ['İzinler', 'macOS ilk seferde mikrofon ve konuşma tanıma için izin ister'],
+        ],
+        steps: [
+          'Dosya ▸ Yeni Kayıt’ı seçin ya da Kontrol-Komut-R tuşlarına basın. İlk seferde, macOS sorduğunda mikrofona ve konuşma tanımaya izin verin.',
+          'Konuşun. Sözcükler duyuldukça görünür ve istediğiniz an duraklatabilirsiniz.',
+          'Durdurmak için yeniden Kontrol-Komut-R tuşlarına basın. Ardından sohbetinizin kullandığı model notları yazar.',
+          'Kaydı bir yerden dinlemek için notlardaki ya da metin dökümündeki zamanı tıklayın. Notlar yanlış olabilir; denetleyin ve gerekeni düzenleyin.',
+          'Toplantıyı dışa aktarın ya da sohbette soru sormak için Bu Toplantı Hakkında Sor’u seçin.',
+        ],
+        faq: [
+          {
+            q: 'Bir aramanın iki tarafını da kaydedebilir mi?',
+            a: 'Yalnızca mikrofonun duyduğunu kaydeder. Aramayı Mac’inizin hoparlörlerinden çalın; iki tarafı da duyar. Kulaklık takılıyken yalnızca siz duyulursunuz.',
+          },
+          {
+            q: 'İnsanları kaydetmek için izin gerekir mi?',
+            a: 'Bulunduğunuz yerde başkalarını kaydetmek için onların onayı gerekebilir. Witlet, ilk kaydınızda bunu hatırlatır.',
+          },
+          {
+            q: 'Kayıt bir yere gönderiliyor mu?',
+            a: 'Hayır. Konuşma Mac’inizde tanınır, notlar da orada yazılır. macOS diliniz için Apple’ın konuşma modeline ihtiyaç duyarsa Witlet bu tek seferlik indirmeden önce size sorar.',
+          },
+          {
+            q: 'Kayıt sırasında Witlet kapanırsa ne olur?',
+            a: 'Yalnızca son anlar kaybolur. Toplantılar’ı bir sonraki açışınızda kayıt kurtarılmış olarak listelenir ve Kaydı Metne Dönüştür, metin dökümünü yeniden oluşturur.',
+          },
+        ],
+      },
+      shortcuts: {
+        label: 'Kestirmeler, Spotlight ve Siri',
+        metaTitle: 'Mac’te Kestirmeler ve Siri ile çevrimdışı yapay zekâ — Witlet',
+        description:
+          'Witlet’i Mac’inizdeki Kestirmeler uygulamasında kullanın: soru sorun, metin özetleyin ya da dosyalar hakkında sorun. Spotlight ve Siri ile de çalışır.',
+        title: 'Witlet’i Kestirmeler, Spotlight ve Siri’de kullanın',
+        intro:
+          'Witlet, Kestirmeler uygulamasına kendi eylemlerini ekler; böylece bir kestirme Mac’inizdeki modele soru sorup yanıtı bir sonraki adımda kullanabilir. Bunların birkaçı, kestirme oluşturmadan Spotlight ve Siri ile de çalışır.',
+        rows: [
+          ['Witlet’e Sor', 'Soru sorar; isterseniz bir asistan ve bir metinle'],
+          ['Hızlı Eylemi Çalıştır', 'Bir metin üzerinde Özetle, Açıkla, Önemli noktalar ya da Yanıt taslağı yaz'],
+          ['Dosyalar Hakkında Witlet’e Sor', 'En fazla 3 belge ve bir soru; soruyu boş bırakırsanız özet'],
+          ['Kestirmeler’de ayrıca', 'Quick Ask’i Aç, Yeni Sohbet ve Kaydı Başlat'],
+          ['Spotlight ve Siri’de', 'Witlet’e Sor, Hızlı Eylemi Çalıştır, Quick Ask’i Aç ve Kaydı Başlat'],
+          ['Yanıtın uzunluğu', 'Yaklaşık 2.000 karaktere kadar'],
+          ['Yanıtlar nerede yazılır', 'Yalnızca Mac’inizde'],
+        ],
+        steps: [
+          'Kestirmeler uygulamasını açın ve yeni bir kestirme oluşturun.',
+          'Eylemler arasında Witlet’i bulun ve birini ekleyin, örneğin Witlet’e Sor.',
+          'Soruyu yazın ya da önceki bir eylemden gelen metni kullanın. İsterseniz bir asistan seçin.',
+          'Yanıtı kullanan bir eylem ekleyin, örneğin panoya kopyalama, ve kestirmeyi çalıştırın.',
+          'Kestirme olmadan sormak için Spotlight’a “Witlet’e Sor” yazın ya da Siri’ye “Witlet uygulamasına sor” deyin.',
+        ],
+        faq: [
+          {
+            q: 'Witlet’in açık olması gerekir mi?',
+            a: 'Hayır. Witlet’e Sor, Hızlı Eylemi Çalıştır ve Dosyalar Hakkında Witlet’e Sor, Witlet çalışmıyorken bile penceresini açmadan çalışır. Kurulumun tamamlanmış ve bir modelin indirilmiş olması gerekir.',
+          },
+          {
+            q: 'Witlet o sırada bir yanıt yazıyorsa ne olur?',
+            a: 'Kestirme bir dakikaya kadar bekler. Sohbetteki ya da Quick Ask’teki bir yanıtı asla durdurmaz.',
+          },
+          {
+            q: 'Bir şey ters giderse ne olur?',
+            a: 'Kestirme ne olduğunu sade sözcüklerle söyler; örneğin model yoksa, bellek yetersizse ya da bir dosya okunamıyorsa.',
+          },
+        ],
+      },
       export: {
         label: 'Paylaşma ve dışa aktarma',
         metaTitle: 'Sohbeti Markdown, PDF veya metin olarak dışa aktarma — Witlet',
@@ -816,6 +989,7 @@ export default {
           ['Birini seçme', 'Yeni bir sohbetin araç çubuğundaki asistan düğmesi ya da Option-Komut-A'],
           ['Başlangıç noktası', 'Yerleşik olanlar dahil her asistan çoğaltılabilir'],
           ['Her zaman eklenen', 'Witlet’in güvenlik yönergeleri'],
+          ['Paylaşma', 'Küçük bir .witletassistant dosyası olarak, Ayarlar ▸ Asistanlar’daki ⋯ düğmesiyle'],
         ],
         steps: [
           'Witlet ▸ Ayarlar ▸ Asistanlar’ı açın ve Yeni Asistan’ı seçin.',
@@ -834,7 +1008,11 @@ export default {
           },
           {
             q: 'Talimatlarım Mac’imden çıkar mı?',
-            a: 'Hayır. Asistanlar sohbetlerinizle birlikte Mac’inizde saklanır.',
+            a: 'Hayır. Asistanlar sohbetlerinizle birlikte Mac’inizde saklanır. Bir asistan ancak onu paylaşır ya da dışa aktarırsanız Mac’inizden çıkar.',
+          },
+          {
+            q: 'Bir asistanı başkasıyla paylaşabilir miyim?',
+            a: 'Evet. Ayarlar ▸ Asistanlar’da asistanın yanındaki ⋯ düğmesini tıklayın ve Paylaş’ı ya da Dışa Aktar’ı seçin. Dosyada yalnızca adı, simgesi ve talimatları bulunur. Dosyayı Witlet’te açan kişi önce bunların hepsini görür; asistan ancak Asistanı Ekle’yi tıklarsa eklenir.',
           },
         ],
       },

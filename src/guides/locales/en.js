@@ -772,6 +772,173 @@ export default {
           },
         ],
       },
+      tables: {
+        label: 'Tables from pictures',
+        metaTitle: 'Turn a picture of a table into Excel on a Mac — Witlet',
+        description:
+          'Witlet for Mac finds the table in a photo or screenshot and shows it as a grid to check, fix, copy, or save as CSV or Excel. Nothing is uploaded.',
+        title: 'Turn a picture of a table into a spreadsheet',
+        intro:
+          'Give Witlet a photo or screenshot of a printed table and it shows the table as a grid beside the picture. Check it, fix what needs fixing, then copy it or save it as a file. The picture stays on your Mac.',
+        rows: [
+          ['Starts with', 'Extract Table on a picture in a chat, or File ▸ Extract Table from Picture'],
+          ['Reads', 'Printed text, not handwriting or charts'],
+          ['Cells it is unsure of', 'Tinted, so you can check those first'],
+          ['You can change', 'Any cell, the rows and columns, and whether the first row is a header'],
+          ['Copy', 'As a table for Numbers, Excel or Pages, or as Markdown'],
+          ['Save as', 'CSV or Excel'],
+          ['Uploaded', 'Never. The table is found on your Mac.'],
+        ],
+        steps: [
+          'Control-click a picture in the message box or a chat and choose Extract Table. For a picture in a file, choose File ▸ Extract Table from Picture.',
+          'Check the grid against the picture, starting with the tinted cells. Double-click a cell to fix it.',
+          'Add or remove rows and columns if you need to, and say whether the first row is a header.',
+          'Copy the table with Command-C, save it as CSV or Excel, or choose Ask About This Table to ask about it in a chat.',
+        ],
+        faq: [
+          {
+            q: 'How accurate is it?',
+            a: 'It can get things wrong. It may misread a character, such as O for 0, join two columns or split one. Check the grid against the picture before you rely on it.',
+          },
+          {
+            q: 'Do I need a model that can see pictures?',
+            a: 'No. The table is found with text recognition on your Mac, not by the model.',
+          },
+          {
+            q: 'How long does it take?',
+            a: 'Usually a few seconds. While Witlet is writing an answer it can take much longer, and the window says so.',
+          },
+          {
+            q: 'What if Witlet finds no table?',
+            a: 'It says so and offers the text in the picture instead.',
+          },
+        ],
+      },
+      library: {
+        label: 'Library',
+        metaTitle: 'Search your files and ask them, offline on a Mac — Witlet',
+        description:
+          'Add folders to the Library in Witlet for Mac, search the text in their files and ask about them. Answers name the file and the place. Nothing is uploaded.',
+        title: 'Search your folders and ask them questions',
+        intro:
+          'Add folders to the Library and Witlet reads the text in their files on your Mac. You can then search all of them as you type, or ask a question in a chat and get an answer that shows which files it came from.',
+        rows: [
+          ['Set up in', 'Settings ▸ Library ▸ Add Folder'],
+          ['Reads', 'PDF, Word, RTF, text, Markdown, code, HTML, Excel and CSV files, and the text in pictures'],
+          ['Search with', 'File ▸ Search Library (Shift-Command-F)'],
+          ['Ask with', 'The books button in the message box: My Library, or one folder'],
+          ['Answers show', 'Numbered sources, each with the file and the place in it'],
+          ['Left out', 'Among others, files over 25 MB, password-protected files, and iCloud files that are not on your Mac. Show Skipped Files says why for each.'],
+          ['Your files', 'Never changed and never uploaded'],
+        ],
+        steps: [
+          'Open Witlet ▸ Settings ▸ Library, click Add Folder and choose a folder. Witlet reads its files in the background.',
+          'To find something, choose File ▸ Search Library (Shift-Command-F) and type. Select a result to see the text around the match.',
+          'To ask a question, click the books button in the message box, choose My Library or one folder, and send your question.',
+          'Click a source under the answer to read the passage it came from. You can open the file from there.',
+        ],
+        faq: [
+          {
+            q: 'What happens when my files change?',
+            a: 'While Witlet is open, a file you add, edit, rename or delete is updated in the Library a couple of seconds later. Changes made while Witlet was closed are caught up the next time it opens.',
+          },
+          {
+            q: 'What if the answer is not in my files?',
+            a: 'When nothing in the Library matches, Witlet says so instead of letting the model answer from memory. You can then choose Ask Without Library.',
+          },
+          {
+            q: 'Can it find the same idea in other words?',
+            a: 'Yes, with one more download of 252 MB, offered in Settings ▸ Library ▸ Search by Meaning. Witlet then also finds passages that say the same thing in other words or in another language. Your files are still read only on your Mac.',
+          },
+          {
+            q: 'Can the Library read Notes or Mail?',
+            a: 'Not directly. Export a note as a PDF, or save an email as rich text or plain text, into a folder that is in your Library.',
+          },
+        ],
+      },
+      meetings: {
+        label: 'Meetings',
+        metaTitle: 'Record and transcribe meetings offline on a Mac — Witlet',
+        description:
+          'Record a meeting in Witlet for Mac and see the words as they are heard. The transcript and notes are made on your Mac, and the recording stays there.',
+        title: 'Record a meeting and get notes on your Mac',
+        intro:
+          'Witlet records a meeting or a voice note from the microphone and shows the words as they are heard. When you stop, the model on your Mac writes the notes. The recording, the transcript and the notes stay on your Mac.',
+        rows: [
+          ['Starts with', 'File ▸ New Recording, or Control-Command-R'],
+          ['Records', 'The microphone. The sound other apps play is not recorded.'],
+          ['Transcript', 'Recognised on your Mac only'],
+          ['Notes', 'Summary, key points, decisions, action items to tick and open questions, each with the time it was said'],
+          ['Export', 'Markdown, PDF or plain text, or Copy Notes'],
+          ['Space needed', 'About 30 MB an hour'],
+          ['Delete', 'Only the recording, or the whole meeting'],
+          ['Permissions', 'macOS asks for the microphone and speech recognition the first time'],
+        ],
+        steps: [
+          'Choose File ▸ New Recording, or press Control-Command-R. The first time, allow the microphone and speech recognition when macOS asks.',
+          'Talk. The words show as they are heard, and you can pause at any time.',
+          'Press Control-Command-R again to stop. The model your chat uses then writes the notes.',
+          'Click a time in the notes or the transcript to play the recording from there. The notes can be wrong, so check them and edit what needs it.',
+          'Export the meeting, or choose Ask About This Meeting to ask about it in a chat.',
+        ],
+        faq: [
+          {
+            q: 'Can it record both sides of a call?',
+            a: 'It records only what the microphone hears. Play the call through your Mac’s speakers and it hears both sides. With headphones on, only you are heard.',
+          },
+          {
+            q: 'Do I need permission to record people?',
+            a: 'Recording other people may need their consent where you are. Witlet reminds you of this the first time you record.',
+          },
+          {
+            q: 'Is the recording sent anywhere?',
+            a: 'No. Speech is recognised and the notes are written on your Mac. If macOS needs Apple’s speech model for your language, Witlet asks before that one-time download.',
+          },
+          {
+            q: 'What if Witlet quits while recording?',
+            a: 'Only the last moments are lost. The next time you open Meetings the recording is listed as recovered, and Transcribe Recording makes its transcript again.',
+          },
+        ],
+      },
+      shortcuts: {
+        label: 'Shortcuts, Spotlight and Siri',
+        metaTitle: 'Offline AI in Mac Shortcuts, Spotlight and Siri — Witlet',
+        description:
+          'Use Witlet in the Shortcuts app on your Mac: ask a question, summarise text or ask about files, and pass the answer on. In Spotlight and Siri too.',
+        title: 'Use Witlet in Shortcuts, Spotlight and Siri',
+        intro:
+          'Witlet adds its own actions to the Shortcuts app, so a shortcut can ask the model on your Mac and use the answer in its next step. Several of them also work from Spotlight and Siri, with no shortcut to make.',
+        rows: [
+          ['Ask Witlet', 'Asks a question, with an assistant and some text if you like'],
+          ['Run Quick Action', 'Summarise, Explain, Key points or Draft a reply, on some text'],
+          ['Ask Witlet About Files', 'Up to 3 documents and a question, or a summary if you leave the question empty'],
+          ['Also in Shortcuts', 'Open Quick Ask, New Chat and Start Recording'],
+          ['In Spotlight and Siri', 'Ask Witlet, Run Quick Action, Open Quick Ask and Start Recording'],
+          ['Length of an answer', 'Up to about 2,000 characters'],
+          ['Answers are written', 'On your Mac only'],
+        ],
+        steps: [
+          'Open the Shortcuts app and make a new shortcut.',
+          'Find Witlet among the actions and add one, such as Ask Witlet.',
+          'Write the question, or use text from an earlier action. Choose an assistant if you want one.',
+          'Add an action that uses the answer, such as Copy to Clipboard, and run the shortcut.',
+          'To ask without a shortcut, type “Ask Witlet” in Spotlight or say it to Siri.',
+        ],
+        faq: [
+          {
+            q: 'Does Witlet need to be open?',
+            a: 'No. Ask Witlet, Run Quick Action and Ask Witlet About Files run without opening Witlet’s window, even when Witlet is not running. Setup has to be finished, with a model downloaded.',
+          },
+          {
+            q: 'What if Witlet is already writing an answer?',
+            a: 'The shortcut waits for up to a minute. It never stops an answer in a chat or in Quick Ask.',
+          },
+          {
+            q: 'What happens if something goes wrong?',
+            a: 'The shortcut says what happened in plain words, for example when the model is missing, memory is short or a file cannot be read.',
+          },
+        ],
+      },
       export: {
         label: 'Share and export',
         metaTitle: 'Export an AI chat as Markdown, PDF or text — Witlet',
@@ -824,6 +991,7 @@ export default {
           ['Choose one', 'The assistant button in the toolbar of a new chat, or Option-Command-A'],
           ['Starting point', 'Any assistant, built-in ones included, can be duplicated'],
           ['Always added', 'Witlet’s safety guidance'],
+          ['Share one', 'As a small .witletassistant file, from the ⋯ button in Settings ▸ Assistants'],
         ],
         steps: [
           'Open Witlet ▸ Settings ▸ Assistants and choose New Assistant.',
@@ -842,7 +1010,11 @@ export default {
           },
           {
             q: 'Do my instructions leave my Mac?',
-            a: 'No. Assistants are stored with your chats on your Mac.',
+            a: 'No. Assistants are stored with your chats on your Mac. One leaves it only if you share or export it.',
+          },
+          {
+            q: 'Can I share an assistant with someone?',
+            a: 'Yes. In Settings ▸ Assistants, click the ⋯ button beside it and choose Share or Export. The file holds only its name, icon and instructions. Whoever opens it in Witlet sees all of that first, and it is added only when they click Add Assistant.',
           },
         ],
       },

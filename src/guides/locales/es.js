@@ -782,6 +782,179 @@ export default {
           },
         ],
       },
+      tables: {
+        label: 'Tablas a partir de imágenes',
+        metaTitle: 'Pasar una tabla de una imagen a Excel en Mac — Witlet',
+        description:
+          'Witlet para Mac encuentra la tabla de una foto o captura y la muestra como cuadrícula para revisarla, corregirla, copiarla o guardarla como CSV o Excel.',
+        title: 'Convierte la imagen de una tabla en una hoja de cálculo',
+        intro:
+          'Dale a Witlet una foto o una captura de una tabla impresa y la verás como cuadrícula junto a la imagen. Revísala, corrige lo que haga falta y luego cópiala o guárdala como archivo. La imagen se queda en tu Mac.',
+        rows: [
+          ['Empieza con', '«Extraer tabla» en una imagen de un chat, o Archivo ▸ Extraer tabla de una imagen'],
+          ['Lee', 'Texto impreso, no escritura a mano ni gráficos'],
+          ['Celdas dudosas', 'Aparecen coloreadas, para que las revises primero'],
+          ['Puedes cambiar', 'Cualquier celda, las filas y columnas, y si la primera fila es un encabezado'],
+          ['Copiar', 'Como tabla para Numbers, Excel o Pages, o como Markdown'],
+          ['Guardar como', 'CSV o Excel'],
+          ['Se sube', 'Nunca. La tabla se encuentra en tu Mac.'],
+        ],
+        steps: [
+          'Haz clic con la tecla Control presionada en una imagen del cuadro de mensaje o de un chat y elige «Extraer tabla». Si la imagen está en un archivo, elige Archivo ▸ Extraer tabla de una imagen.',
+          'Compara la cuadrícula con la imagen, empezando por las celdas coloreadas. Haz doble clic en una celda para corregirla.',
+          'Agrega o quita filas y columnas si hace falta, e indica si la primera fila es un encabezado.',
+          'Copia la tabla con Comando-C, guárdala como CSV o Excel, o elige «Preguntar sobre esta tabla» para preguntar por ella en un chat.',
+        ],
+        faq: [
+          {
+            q: '¿Qué tan precisa es?',
+            a: 'Puede equivocarse. A veces lee mal un carácter, como O en lugar de 0, une dos columnas o divide una. Compara la cuadrícula con la imagen antes de confiar en ella.',
+          },
+          {
+            q: '¿Necesito un modelo que pueda ver imágenes?',
+            a: 'No. La tabla se encuentra con reconocimiento de texto en tu Mac, no con el modelo.',
+          },
+          {
+            q: '¿Cuánto tarda?',
+            a: 'Normalmente unos segundos. Mientras Witlet escribe una respuesta puede tardar mucho más, y la ventana lo indica.',
+          },
+          {
+            q: '¿Y si Witlet no encuentra ninguna tabla?',
+            a: 'Te lo dice y te ofrece en su lugar el texto de la imagen.',
+          },
+        ],
+      },
+      library: {
+        label: 'Biblioteca',
+        metaTitle: 'Buscar en tus archivos y preguntarles sin conexión — Witlet',
+        description:
+          'Agrega carpetas a la Biblioteca de Witlet para Mac, busca en el texto de sus archivos y pregunta sobre ellos. Las respuestas citan el archivo y el lugar.',
+        title: 'Busca en tus carpetas y hazles preguntas',
+        intro:
+          'Agrega carpetas a la Biblioteca y Witlet lee el texto de sus archivos en tu Mac. Después puedes buscar en todos mientras escribes, o hacer una pregunta en un chat y recibir una respuesta que muestra de qué archivos salió.',
+        rows: [
+          ['Se configura en', 'Configuración ▸ Biblioteca ▸ Agregar carpeta'],
+          ['Lee', 'Archivos PDF, Word, RTF, texto, Markdown, código, HTML, Excel y CSV, y el texto de las imágenes'],
+          ['Buscar', 'Archivo ▸ Buscar en la Biblioteca (Mayúsculas-Comando-F)'],
+          ['Preguntar', 'El botón de los libros en el cuadro de mensaje: «Mi Biblioteca» o una carpeta'],
+          ['Las respuestas muestran', 'Fuentes numeradas, cada una con el archivo y el lugar exacto'],
+          [
+            'Quedan fuera',
+            'Entre otros, los archivos de más de 25 MB, los protegidos con contraseña y los de iCloud que no están en tu Mac. «Mostrar archivos omitidos» explica el motivo de cada uno.',
+          ],
+          ['Tus archivos', 'Nunca se modifican ni se suben'],
+        ],
+        steps: [
+          'Abre Witlet ▸ Configuración ▸ Biblioteca, haz clic en «Agregar carpeta» y elige una carpeta. Witlet lee sus archivos en segundo plano.',
+          'Para encontrar algo, elige Archivo ▸ Buscar en la Biblioteca (Mayúsculas-Comando-F) y escribe. Selecciona un resultado para ver el texto que lo rodea.',
+          'Para hacer una pregunta, haz clic en el botón de los libros del cuadro de mensaje, elige «Mi Biblioteca» o una carpeta, y envía tu pregunta.',
+          'Haz clic en una fuente debajo de la respuesta para leer el pasaje del que salió. Desde ahí puedes abrir el archivo.',
+        ],
+        faq: [
+          {
+            q: '¿Qué pasa cuando cambian mis archivos?',
+            a: 'Mientras Witlet está abierto, un archivo que agregas, editas, renombras o eliminas se actualiza en la Biblioteca un par de segundos después. Los cambios hechos con Witlet cerrado se ponen al día la próxima vez que se abre.',
+          },
+          {
+            q: '¿Y si la respuesta no está en mis archivos?',
+            a: 'Cuando nada en la Biblioteca coincide, Witlet te lo dice en lugar de dejar que el modelo responda de memoria. Entonces puedes elegir «Preguntar sin la Biblioteca».',
+          },
+          {
+            q: '¿Puede encontrar la misma idea con otras palabras?',
+            a: 'Sí, con una descarga más de 252 MB, que se ofrece en Configuración ▸ Biblioteca ▸ Búsqueda por significado. Así Witlet también encuentra pasajes que dicen lo mismo con otras palabras o en otro idioma. Tus archivos se siguen leyendo solo en tu Mac.',
+          },
+          {
+            q: '¿La Biblioteca puede leer Notas o Mail?',
+            a: 'No directamente. Exporta una nota como PDF, o guarda un correo como texto enriquecido o texto sin formato, en una carpeta que esté en tu Biblioteca.',
+          },
+        ],
+      },
+      meetings: {
+        label: 'Reuniones',
+        metaTitle: 'Grabar y transcribir reuniones sin conexión en Mac — Witlet',
+        description:
+          'Graba una reunión en Witlet para Mac y ve las palabras a medida que se reconocen. La transcripción y las notas se hacen en tu Mac, y ahí se quedan.',
+        title: 'Graba una reunión y obtén las notas en tu Mac',
+        intro:
+          'Witlet graba una reunión o una nota de voz con el micrófono y muestra las palabras a medida que se reconocen. Cuando paras, el modelo de tu Mac escribe las notas. La grabación, la transcripción y las notas se quedan en tu Mac.',
+        rows: [
+          ['Empieza con', 'Archivo ▸ Nueva grabación, o Control-Comando-R'],
+          ['Graba', 'El micrófono. No se graba el sonido de otras apps.'],
+          ['Transcripción', 'Se reconoce solo en tu Mac'],
+          [
+            'Notas',
+            'Resumen, puntos clave, decisiones, pendientes para marcar y preguntas abiertas, cada uno con el momento en que se dijo',
+          ],
+          ['Exportar', 'Markdown, PDF o texto sin formato, o «Copiar notas»'],
+          ['Espacio necesario', 'Unos 30 MB por hora'],
+          ['Eliminar', 'Solo la grabación, o la reunión entera'],
+          ['Permisos', 'La primera vez, macOS pide permiso para el micrófono y el reconocimiento de voz'],
+        ],
+        steps: [
+          'Elige Archivo ▸ Nueva grabación, o presiona Control-Comando-R. La primera vez, permite el micrófono y el reconocimiento de voz cuando macOS lo pida.',
+          'Hablen. Las palabras aparecen a medida que se reconocen, y puedes pausar cuando quieras.',
+          'Presiona otra vez Control-Comando-R para parar. El modelo que usa tu chat escribe entonces las notas.',
+          'Haz clic en una hora de las notas o de la transcripción para reproducir la grabación desde ahí. Las notas pueden tener errores: revísalas y edita lo que haga falta.',
+          'Exporta la reunión, o elige «Preguntar sobre esta reunión» para preguntar por ella en un chat.',
+        ],
+        faq: [
+          {
+            q: '¿Puede grabar los dos lados de una llamada?',
+            a: 'Solo graba lo que oye el micrófono. Reproduce la llamada por los altavoces de tu Mac y oirá a ambas partes. Con audífonos, solo se te oye a ti.',
+          },
+          {
+            q: '¿Necesito permiso para grabar a otras personas?',
+            a: 'Según dónde estés, puede hacer falta su consentimiento. Witlet te lo recuerda la primera vez que grabas.',
+          },
+          {
+            q: '¿La grabación se envía a algún sitio?',
+            a: 'No. La voz se reconoce y las notas se escriben en tu Mac. Si macOS necesita el modelo de voz de Apple para tu idioma, Witlet pregunta antes de esa descarga, que se hace una sola vez.',
+          },
+          {
+            q: '¿Qué pasa si Witlet se cierra mientras graba?',
+            a: 'Solo se pierden los últimos instantes. La próxima vez que abras Reuniones, la grabación aparece como recuperada, y «Transcribir grabación» vuelve a hacer su transcripción.',
+          },
+        ],
+      },
+      shortcuts: {
+        label: 'Atajos, Spotlight y Siri',
+        metaTitle: 'IA sin conexión en Atajos, Spotlight y Siri en Mac — Witlet',
+        description:
+          'Usa Witlet en la app Atajos de tu Mac: haz una pregunta, resume un texto o pregunta sobre archivos, y aprovecha la respuesta. También en Spotlight y Siri.',
+        title: 'Usa Witlet en Atajos, Spotlight y Siri',
+        intro:
+          'Witlet agrega sus propias acciones a la app Atajos, así que un atajo puede preguntar al modelo de tu Mac y usar la respuesta en el paso siguiente. Varias funcionan también desde Spotlight y Siri, sin crear ningún atajo.',
+        rows: [
+          ['Preguntar a Witlet', 'Hace una pregunta, con un asistente y un texto si quieres'],
+          ['Ejecutar acción rápida', '«Resumir», «Explicar», «Puntos clave» o «Redactar una respuesta», sobre un texto'],
+          ['Preguntar a Witlet sobre los archivos', 'Hasta 3 documentos y una pregunta, o un resumen si dejas la pregunta vacía'],
+          ['También en Atajos', '«Abrir Quick Ask», «Nuevo chat» y «Empezar a grabar»'],
+          ['En Spotlight y Siri', '«Preguntar a Witlet», «Ejecutar acción rápida», «Abrir Quick Ask» y «Empezar a grabar»'],
+          ['Longitud de una respuesta', 'Hasta unos 2000 caracteres'],
+          ['Las respuestas se escriben', 'Solo en tu Mac'],
+        ],
+        steps: [
+          'Abre la app Atajos y crea un atajo nuevo.',
+          'Busca Witlet entre las acciones y agrega una, como «Preguntar a Witlet».',
+          'Escribe la pregunta, o usa el texto de una acción anterior. Elige un asistente si quieres.',
+          'Agrega una acción que use la respuesta, por ejemplo para copiarla al portapapeles, y ejecuta el atajo.',
+          'Para preguntar sin un atajo, escribe «Preguntar a Witlet» en Spotlight o díselo a Siri.',
+        ],
+        faq: [
+          {
+            q: '¿Witlet tiene que estar abierto?',
+            a: 'No. «Preguntar a Witlet», «Ejecutar acción rápida» y «Preguntar a Witlet sobre los archivos» funcionan sin abrir la ventana de Witlet, incluso si Witlet no está en ejecución. La configuración inicial tiene que estar terminada, con un modelo descargado.',
+          },
+          {
+            q: '¿Y si Witlet ya está escribiendo una respuesta?',
+            a: 'El atajo espera hasta un minuto. Nunca detiene una respuesta de un chat ni de Quick Ask.',
+          },
+          {
+            q: '¿Qué pasa si algo sale mal?',
+            a: 'El atajo explica qué pasó con palabras sencillas, por ejemplo si falta el modelo, si queda poca memoria o si no se puede leer un archivo.',
+          },
+        ],
+      },
       export: {
         label: 'Compartir y exportar',
         metaTitle: 'Exportar un chat de IA como Markdown, PDF o texto — Witlet',
@@ -837,6 +1010,7 @@ export default {
           ['Elegir uno', 'El botón del asistente en la barra de herramientas de un chat nuevo, u Opción-Comando-A'],
           ['Punto de partida', 'Cualquier asistente se puede duplicar, también los integrados'],
           ['Siempre se añaden', 'Las pautas de seguridad de Witlet'],
+          ['Compartir uno', 'Como un pequeño archivo .witletassistant, con el botón ⋯ de Configuración ▸ Asistentes'],
         ],
         steps: [
           'Abre Witlet ▸ Configuración ▸ Asistentes y elige «Nuevo asistente».',
@@ -855,7 +1029,11 @@ export default {
           },
           {
             q: '¿Mis instrucciones salen de mi Mac?',
-            a: 'No. Los asistentes se guardan con tus chats en tu Mac.',
+            a: 'No. Los asistentes se guardan con tus chats en tu Mac. Uno solo sale de ahí si lo compartes o lo exportas.',
+          },
+          {
+            q: '¿Puedo compartir un asistente con alguien?',
+            a: 'Sí. En Configuración ▸ Asistentes, haz clic en el botón ⋯ que está a su lado y elige «Compartir» o «Exportar». El archivo contiene solo su nombre, su ícono y sus instrucciones. Quien lo abre en Witlet ve primero todo eso, y el asistente solo se agrega al hacer clic en «Añadir asistente».',
           },
         ],
       },

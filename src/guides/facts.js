@@ -111,7 +111,19 @@ export const formats = [
   { slug: 'rtf', ext: ['.rtf', '.rtfd'], cites: 'section' },
 ];
 
-export const features = ['quick-ask', 'dictation', 'pictures', 'export', 'assistants', 'projects', 'offline'];
+export const features = [
+  'quick-ask',
+  'dictation',
+  'pictures',
+  'tables',
+  'library',
+  'meetings',
+  'shortcuts',
+  'export',
+  'assistants',
+  'projects',
+  'offline',
+];
 
 export const limits = {
   documentsPerMessage: 3,
