@@ -4,7 +4,7 @@ import { content } from '../content.js';
 import { esc } from '../lib/dom.js';
 import { icon, logoMark } from './icons.js';
 import { isCurrent, isHome, pageHref } from './site.js';
-import { alternateLinks, softwareApplication } from '../guides/layout.js';
+import { alternateLinks, familyLinks, softwareApplication } from '../guides/layout.js';
 import { locales, pathFor } from '../guides/pages.js';
 
 /** The home page exists in every guide language: "/" in English, "/de/" in German, and so on. */
@@ -109,6 +109,7 @@ export function footer() {
             })
             .join('')}
         </ul>
+        ${familyLinks()}
         <div class="footer-legal muted">
           <p>${esc(f.copyright)}</p>
           <p>${esc(f.trademark)}</p>
