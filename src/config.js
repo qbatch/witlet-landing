@@ -51,6 +51,17 @@ export const config = {
    */
   indexNowKey: '60fabed6e9d9d409ce891ee10da8faf5',
 
+  /** Other apps from the same maker, linked in every page's footer. Names are product names, not translated. */
+  family: {
+    label: 'More apps from Lixul',
+    home: 'https://lixul.com/',
+    apps: [
+      { name: 'Passport Photo Fit', url: 'https://passportphotofit.lixul.com/' },
+      { name: 'PaperTidy', url: 'https://papertidy.lixul.com/' },
+      { name: 'Litenly', url: 'https://litenly.lixul.com/' },
+    ],
+  },
+
   links: {
     guides: '/guides/',
     privacy: '/privacy.html',

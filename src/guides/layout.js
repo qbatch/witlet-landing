@@ -214,6 +214,7 @@ export function renderDocument(page, all, href, assets) {
           <li><a href="${esc(href(config.links.terms))}"${english}>${esc(C.terms)}</a>${englishNote}</li>
           <li><a href="${esc(href(config.links.support))}"${english}>${esc(C.support)}</a>${englishNote}</li>
         </ul>${languages}
+        ${familyLinks()}
         <div class="footer-legal muted">
           <p>© ${config.copyrightYear} ${esc(config.companyName)}</p>
           <p>${esc(C.trademark)}</p>
@@ -223,6 +224,15 @@ export function renderDocument(page, all, href, assets) {
   </body>
 </html>
 `;
+}
+
+/** Links to lixul.com and the sister apps' sites, the same on every page. */
+export function familyLinks() {
+  const { family } = config;
+  const items = [{ name: 'Lixul', url: family.home }, ...family.apps]
+    .map((app) => `<li><a href="${esc(app.url)}">${esc(app.name)}</a></li>`)
+    .join('');
+  return `<nav class="footer-family" aria-label="${esc(family.label)}"><p class="muted">${esc(family.label)}</p><ul role="list">${items}</ul></nav>`;
 }
 
 /** The page GitHub Pages serves for an address that does not exist. English only. */
