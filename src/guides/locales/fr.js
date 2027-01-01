@@ -39,19 +39,18 @@ export default {
     breadcrumbs: 'Vous êtes ici',
     languages: 'Cette page dans d’autres langues',
     tagline: 'Une IA privée pour le Mac que vous avez déjà.',
-    trademark: 'Mac et macOS sont des marques d’Apple Inc.',
+    trademark: 'Mac, macOS, iPhone et iPad sont des marques d’Apple Inc.',
     factsTitle: 'Les faits',
     howTitle: 'Comment faire dans Witlet',
     faqTitle: 'Questions et réponses',
     relatedTitle: 'Guides associés',
     allGuides: 'Tous les guides',
     checked: 'Faits vérifiés dans le catalogue de Witlet le {date}.',
-    getTitle: 'Obtenez Witlet pour votre Mac',
+    getTitle: 'Obtenez Witlet',
     getText:
-      'Téléchargement gratuit sur le Mac App Store. Nécessite un Mac doté d’Apple silicon (M1 ou ultérieur) sous macOS 14 Sonoma ou version ultérieure. Aucun compte à créer.',
-    storeCta: 'Voir sur le Mac App Store',
-    wrongNote:
-      'Les réponses proviennent d’un modèle exécuté sur votre Mac. Elles peuvent être fausses : vérifiez tout ce qui est important.',
+      'Téléchargement gratuit sur l’App Store. Nécessite un Mac doté d’Apple silicon (M1 ou ultérieur) sous macOS 14 Sonoma ou version ultérieure, ou un iPhone ou iPad sous iOS ou iPadOS 17 ou version ultérieure. Aucun compte à créer.',
+    storeCta: 'Voir sur l’App Store',
+    wrongNote: 'Les réponses viennent d’un modèle qui tourne sur votre appareil. Elles peuvent être fausses : vérifiez tout ce qui est important.',
   },
 
   notFound: {
@@ -67,7 +66,7 @@ export default {
     metaTitle: 'Witlet — discutez avec une IA privée, hors ligne, sur Mac',
     description:
       'Witlet vérifie votre Mac, indique les modèles d’IA adaptés et en installe un. Discutez hors ligne, interrogez PDF et documents, dictez, depuis toute app.',
-    eyebrow: 'Pour les Mac dotés d’Apple silicon',
+    eyebrow: 'Pour Mac, iPhone et iPad',
     title: 'Une IA privée qui fonctionne sur le Mac que vous avez déjà',
     subtitle:
       'Witlet vérifie votre Mac, montre quels modèles d’IA conviennent à ce que vous voulez faire et en installe un. Après un seul téléchargement, la conversation fonctionne hors ligne, et ce que vous tapez reste sur votre Mac.',
@@ -111,6 +110,7 @@ export default {
       'Un Mac doté d’Apple silicon (M1 ou ultérieur).',
       'macOS 14 Sonoma ou version ultérieure.',
       '8 Go de mémoire suffisent pour les petits modèles. 16 Go ou plus sont plus confortables.',
+      'Ou un iPhone ou iPad sous iOS ou iPadOS 17 ou version ultérieure.',
     ],
     guidesTitle: 'Guides',
     guidesText:
@@ -726,25 +726,31 @@ export default {
           'Dictez votre message dans Witlet pour Mac. La voix est reconnue uniquement sur votre Mac, sans repli vers un serveur, et rien ne part avant l’envoi.',
         title: 'Dicter votre message sur votre Mac',
         intro:
-          'Dans Witlet, vous pouvez dicter un message, qui est alors saisi pour vous. La reconnaissance doit se faire sur votre Mac. Si votre Mac ne peut pas le faire pour votre langue, Witlet vous le dit et n’envoie l’audio nulle part.',
+          'Dans Witlet, vous pouvez dicter un message et voir les mots apparaître dans le champ de message à mesure que vous parlez. Vous choisissez la langue que vous parlez et la téléchargez une seule fois. Ensuite, la voix est reconnue sur votre Mac et l’audio n’est envoyé nulle part.',
         rows: [
           ['Démarre avec', 'Le micro dans le champ de message, ou Maj + Commande + D'],
           ['Reconnaissance', 'Uniquement sur votre Mac'],
-          ['Où vont les mots', 'Dans le champ de message, à l’emplacement du curseur, quand vous arrêtez'],
+          ['Langues', '95 langues et variantes, chacune téléchargée une seule fois (environ 35 Mo)'],
+          ['Où vont les mots', 'Dans le champ de message, à l’emplacement du curseur, à mesure que vous parlez'],
           ['Conservé', 'Le texte que vous envoyez. Aucun enregistrement n’est conservé.'],
-          ['Annuler', 'Échap abandonne la dictée'],
-          ['Autorisations', 'macOS demande l’accès au micro et à la reconnaissance vocale la première fois'],
+          ['Annuler', 'Échap retire les mots dictés'],
+          ['Options', 'Double-cliquez sur le micro pour choisir un autre micro, la langue ou « Maintenir pour enregistrer »'],
+          ['Autorisations', 'macOS demande l’accès au micro la première fois'],
         ],
         steps: [
           'Cliquez sur le micro dans le champ de message, ou appuyez sur Maj + Commande + D.',
-          'La première fois, autorisez le micro et la reconnaissance vocale quand macOS le demande.',
-          'Parlez. Les mots s’affichent à mesure que vous parlez.',
-          'Arrêtez, et les mots arrivent dans le champ de message. Modifiez-les si vous le souhaitez, puis envoyez.',
+          'La première fois, choisissez la langue que vous parlez et téléchargez-la, puis autorisez le micro quand macOS le demande.',
+          'Parlez. Les mots apparaissent dans le champ de message à mesure que vous parlez, et vous pouvez taper en même temps.',
+          'Cliquez de nouveau sur le micro ou appuyez sur Retour pour arrêter. Modifiez les mots si vous le souhaitez, puis envoyez.',
         ],
         faq: [
           {
             q: 'Ma voix est-elle envoyée à un serveur ?',
-            a: 'Non. La voix est reconnue sur votre Mac, sans repli vers un serveur. Si votre Mac ne peut pas reconnaître votre langue sur l’appareil, la dictée n’est pas disponible pour cette langue.',
+            a: 'Non. La voix est reconnue sur votre Mac, sans repli vers un serveur. Seul le téléchargement de la langue utilise Internet, une fois.',
+          },
+          {
+            q: 'Dans quelles langues puis-je dicter ?',
+            a: 'Dans 95 langues et variantes. Changez la vôtre dans Réglages ▸ Voix, où vous pouvez aussi supprimer des téléchargements. La voix n’est pas disponible en tagalog ni en créole haïtien.',
           },
           {
             q: 'Un enregistrement est-il conservé ?',
@@ -752,7 +758,81 @@ export default {
           },
           {
             q: 'La dictée ne démarre pas. Que dois-je vérifier ?',
-            a: 'Vérifiez dans Réglages Système que Witlet est autorisé à utiliser le micro et la reconnaissance vocale. Le champ de message indique laquelle des deux autorisations est désactivée et peut ouvrir Réglages Système.',
+            a: 'Vérifiez que vous avez choisi une langue parlée dans Réglages ▸ Voix et que Witlet est autorisé à utiliser le micro dans Réglages Système. Si le micro est désactivé, le champ de message l’indique et peut ouvrir Réglages Système.',
+          },
+        ],
+      },
+      'voice-mode': {
+        label: 'Mode vocal',
+        metaTitle: 'Parler à une IA hors ligne sur Mac, iPhone et iPad — Witlet',
+        description:
+          'Parlez à un modèle d’IA dans Witlet, les mains libres. Il écoute, répond à voix haute et s’arrête si vous l’interrompez. Votre voix reste sur l’appareil.',
+        title: 'Parler avec votre modèle, les mains libres',
+        intro:
+          'En Mode vocal, vous parlez au modèle au lieu d’écrire. Witlet écoute, envoie vos paroles quand vous faites une pause et lit la réponse à voix haute à mesure qu’elle s’écrit. Tout se passe uniquement sur votre appareil.',
+        rows: [
+          ['Démarre avec', 'Le bouton en forme d’onde du champ de message, ou Contrôle + Commande + V sur Mac'],
+          ['Fonctionne sur', 'Mac, iPhone et iPad'],
+          ['Langues', '95 langues et variantes, chacune téléchargée une seule fois (environ 35 Mo)'],
+          ['Interrompre', 'Parlez pendant la réponse, et elle s’arrête'],
+          ['Conservé', 'Les mots, dans la conversation. Aucun enregistrement n’est conservé.'],
+          ['Réglages', 'Réglages ▸ Voix : la langue, la voix et le débit de parole'],
+        ],
+        steps: [
+          'Ouvrez une conversation et appuyez sur le bouton en forme d’onde, ou choisissez Conversation ▸ Démarrer une conversation vocale sur Mac.',
+          'La première fois, choisissez la langue que vous parlez, téléchargez-la et autorisez le micro.',
+          'Parlez. Quand vous faites une pause, Witlet envoie vos paroles et lit la réponse à voix haute.',
+          'Parlez par-dessus pour l’interrompre. À la fin, tout l’échange se trouve dans la conversation.',
+        ],
+        faq: [
+          {
+            q: 'Ma voix est-elle envoyée à un serveur ?',
+            a: 'Non. La voix est transformée en texte sur votre appareil, et l’une des voix d’Apple y lit la réponse. Aucun enregistrement n’est conservé.',
+          },
+          {
+            q: 'Le Mode vocal fonctionne-t-il hors ligne ?',
+            a: 'Oui, une fois un modèle et votre langue téléchargés.',
+          },
+          {
+            q: 'Et si j’arrête de parler ?',
+            a: 'Après environ 30 secondes de silence, Witlet se met en pause et coupe le micro. Relancez-le quand vous voulez.',
+          },
+        ],
+      },
+      'iphone-ipad': {
+        label: 'iPhone et iPad',
+        metaTitle: 'IA privée et hors ligne sur iPhone et iPad — Witlet',
+        description:
+          'Utilisez un modèle d’IA sur votre iPhone ou iPad avec Witlet : conversation hors ligne, Mode vocal, photos, documents numérisés et fichiers. Sans compte.',
+        title: 'Witlet sur iPhone et iPad',
+        intro:
+          'Witlet fait tourner des modèles d’IA sur iPhone et iPad comme sur Mac. La configuration vérifie l’appareil, recommande des modèles adaptés à sa mémoire et télécharge celui que vous choisissez. Ensuite, la conversation fonctionne hors ligne.',
+        rows: [
+          ['Nécessite', 'iOS ou iPadOS 17 ou version ultérieure. Si l’appareil ne peut exécuter aucun modèle, la configuration vous le dit.'],
+          ['Conversations', 'Sur iPhone, balayez la conversation pour ouvrir la liste. Sur iPad, elle peut rester à côté.'],
+          ['Joindre', 'Photos, images prises avec l’appareil, documents numérisés et fichiers'],
+          ['Parler', 'Touchez le micro pour dicter, ou maintenez-le et relâchez quand vous avez fini'],
+          ['Ne peut pas lire', 'Les fichiers Word. Exportez-les d’abord en PDF.'],
+          ['Uniquement sur Mac', 'Bibliothèque, Réunions, Quick Ask, Raccourcis et le serveur local'],
+        ],
+        steps: [
+          'Téléchargez Witlet depuis l’App Store sur votre iPhone ou iPad et ouvrez-le.',
+          'Laissez la configuration vérifier l’appareil, puis choisissez le type d’aide souhaité.',
+          'Choisissez un modèle recommandé et téléchargez-le. Le téléchargement continue si vous quittez l’app.',
+          'Écrivez, dictez ou démarrez une conversation vocale. Cela fonctionne aussi en mode Avion.',
+        ],
+        faq: [
+          {
+            q: 'Mes conversations sont-elles synchronisées avec mon Mac ?',
+            a: 'Non. Les conversations restent sur l’appareil où vous les avez écrites. Vous pouvez en exporter ou en partager une vous-même.',
+          },
+          {
+            q: 'Quels modèles mon iPhone peut-il exécuter ?',
+            a: 'Cela dépend de la mémoire qu’iOS accorde à Witlet. Les appareils de 4 Go n’ont que les plus petits modèles. Chaque modèle indique sa compatibilité avant le téléchargement.',
+          },
+          {
+            q: 'Que se passe-t-il si je quitte l’app pendant une réponse ?',
+            a: 'iOS arrête le modèle en arrière-plan. Ce qui est déjà écrit est conservé, et vous pouvez poursuivre la réponse à votre retour.',
           },
         ],
       },
@@ -900,10 +980,11 @@ export default {
           ['Export', 'Markdown, PDF ou texte brut, ou « Copier les notes »'],
           ['Espace nécessaire', 'Environ 30 Mo par heure'],
           ['Supprimer', 'Seulement l’enregistrement, ou toute la réunion'],
-          ['Autorisations', 'macOS demande l’accès au micro et à la reconnaissance vocale la première fois'],
+          ['Langue', 'Choisie avant de commencer, avec le bouton à côté de « Nouvel enregistrement ». Chacune est téléchargée une seule fois.'],
+          ['Autorisations', 'macOS demande l’accès au micro la première fois'],
         ],
         steps: [
-          'Choisissez Fichier ▸ Nouvel enregistrement, ou appuyez sur Contrôle + Commande + R. La première fois, autorisez le micro et la reconnaissance vocale quand macOS le demande.',
+          'Choisissez la langue de la réunion avec le bouton à côté de « Nouvel enregistrement ». Choisissez ensuite Fichier ▸ Nouvel enregistrement, ou appuyez sur Contrôle + Commande + R, et autorisez le micro quand macOS le demande la première fois.',
           'Parlez. Les mots s’affichent à mesure qu’ils sont reconnus, et vous pouvez faire une pause à tout moment.',
           'Appuyez de nouveau sur Contrôle + Commande + R pour arrêter. Le modèle utilisé par votre conversation écrit alors les notes.',
           'Cliquez sur une heure dans les notes ou la transcription pour écouter l’enregistrement à partir de là. Les notes peuvent contenir des erreurs : vérifiez-les et modifiez ce qui doit l’être.',
@@ -920,7 +1001,7 @@ export default {
           },
           {
             q: 'L’enregistrement est-il envoyé quelque part ?',
-            a: 'Non. La voix est reconnue et les notes sont écrites sur votre Mac. Si macOS a besoin du modèle vocal d’Apple pour votre langue, Witlet vous demande avant ce téléchargement, qui n’a lieu qu’une fois.',
+            a: 'Non. La voix est reconnue et les notes sont écrites sur votre Mac. Seule la langue choisie est téléchargée, une fois.',
           },
           {
             q: 'Et si Witlet se ferme pendant l’enregistrement ?',

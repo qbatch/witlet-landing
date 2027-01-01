@@ -1,8 +1,8 @@
 # Witlet — landing page
 
-Marketing site for **Witlet** (**Witlet: Private Local AI Chat** on the Mac App Store), a native macOS app. It checks the Mac, shows
+Marketing site for **Witlet** (**Witlet: Private Local AI Chat** on the App Store), a native app for Mac, iPhone and iPad. It checks the device, shows
 which private offline models fit the job you want, and sets one up. Chats,
-files, pictures, meeting recordings and dictation stay on the Mac, and Quick Ask works from
+files, pictures, meeting recordings and dictation stay on the device, and on the Mac Quick Ask works from
 any app. There is no account and no in-app
 subscription.
 
@@ -85,8 +85,8 @@ witlet-landing/
 | Any words on the page (headlines, FAQ, form messages, meta description) | `src/content.js` |
 | Job cards (used by the journey and the demo) | `jobs` in `src/content.js` |
 | Demo outcomes per memory size/job | `src/data/demo.js` |
-| Colours, type sizes, spacing, shadows, easing | `src/styles/tokens.css` (`accent` = actions, `fit` = fits or private, `brand` = the icon's colours) |
-| What's live: "Coming soon" for iPhone, iPad and Voice Mode | `mobileLive` in `src/config.js` |
+| Colours, type sizes, spacing, shadows, easing | `src/styles/tokens.css` (`action` = main buttons, `accent` = links, selection and private, `fit` = fits, `brand` = the icon's colours). The app's are in its `Branding/README.md` |
+| Whether iPhone, iPad and Voice Mode show as "New" or "Coming soon" | `mobileLive` in `src/config.js` |
 | Logo files | copied from the app repo's `Branding/witlet`; the list is in its `Branding/README.md` |
 
 Copy edits restart the dev server automatically (the content files are
@@ -202,9 +202,9 @@ addresses: shipped copies of the Mac app open them.
 
 ## Design and motion
 
-**Visual direction.** Calm and native: near-white / near-black neutrals, one
-teal-green accent meaning "fits safely" (used only for CTAs, highlights and
-progress), system fonts with tight display headings, and macOS-style app windows
+**Visual direction.** Calm and native: near-white / near-black neutrals, ink
+buttons (paper in dark mode) and one iris accent from the icon, as in the app, with
+green only for what fits, system fonts with tight display headings, and macOS-style app windows
 as the centrepiece. Each section has one motion moment that explains the
 product. Easing is `cubic-bezier(0.22, 1, 0.36, 1)` (GSAP `expo.out`), with
 200–700 ms durations and a 70 ms stagger. Only `transform`, `opacity` and SVG
@@ -243,7 +243,8 @@ off-screen. Each scene has an `sr-only` text description; illustrations are
 - [ ] Mac App Store URL → `config.appStore` (the download section tells people to search until this is set).
 - [ ] Support email → `config.supportEmail` (the support page shows it when set).
 - [ ] Privacy policy: say how long support reports are kept, and give an email address for privacy requests.
-- [ ] When 1.2.0 is live: set `config.mobileLive` to true, rebuild and read the home page through.
+- [ ] Publish only once 1.3.0 is on the App Store: the site describes it as released.
+- [ ] Have a fluent reader check the Voice Mode, iPhone and iPad, dictation and meetings guides in each language.
 - [ ] Have the privacy policy and terms reviewed before the App Store submission.
 - [ ] Review the illustrative numbers: hero gauges (16 GB, 212 GB free) and the model sizes in the hero and journey ("About 2/3/4 GB"). The demo's memory split in `src/data/demo.js` is shared with the Mac app and must stay in lockstep with it.
 - [ ] Run Lighthouse (target 95+ for Performance, Accessibility, SEO) and a VoiceOver pass.

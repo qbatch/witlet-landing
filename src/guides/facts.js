@@ -114,6 +114,8 @@ export const formats = [
 export const features = [
   'quick-ask',
   'dictation',
+  'voice-mode',
+  'iphone-ipad',
   'pictures',
   'tables',
   'library',

@@ -49,18 +49,18 @@ export default {
     breadcrumbs: 'You are here',
     languages: 'This page in other languages',
     tagline: 'Private AI for the Mac you already own.',
-    trademark: 'Mac and macOS are trademarks of Apple Inc.',
+    trademark: 'Mac, macOS, iPhone and iPad are trademarks of Apple Inc.',
     factsTitle: 'The facts',
     howTitle: 'How to do it in Witlet',
     faqTitle: 'Questions and answers',
     relatedTitle: 'Related guides',
     allGuides: 'All guides',
     checked: 'Facts checked against the Witlet catalog on {date}.',
-    getTitle: 'Get Witlet for your Mac',
+    getTitle: 'Get Witlet',
     getText:
-      'Free to download on the Mac App Store. Needs a Mac with Apple silicon (M1 or newer) running macOS 14 Sonoma or later. No account to create.',
-    storeCta: 'View on the Mac App Store',
-    wrongNote: 'Answers come from a model running on your Mac. They can be wrong, so check anything important.',
+      'Free to download on the App Store. Needs a Mac with Apple silicon (M1 or newer) running macOS 14 Sonoma or later, or an iPhone or iPad with iOS or iPadOS 17 or later. No account to create.',
+    storeCta: 'View on the App Store',
+    wrongNote: 'Answers come from a model running on your device. They can be wrong, so check anything important.',
   },
 
   notFound: {
@@ -76,7 +76,7 @@ export default {
     metaTitle: 'Witlet — private, offline AI chat for your Mac',
     description:
       'Witlet checks your Mac, shows which AI models fit, and sets one up. Chat offline, ask about PDFs and other documents, dictate, and ask from any app.',
-    eyebrow: 'For Macs with Apple silicon',
+    eyebrow: 'For Mac, iPhone and iPad',
     title: 'Private AI that runs on the Mac you already own',
     subtitle:
       'Witlet checks your Mac, shows which AI models fit the job you want, and sets one up. After one download, chat works offline, and what you type stays on your Mac.',
@@ -120,6 +120,7 @@ export default {
       'A Mac with Apple silicon (M1 or newer).',
       'macOS 14 Sonoma or later.',
       '8 GB of memory runs small models. 16 GB or more is more comfortable.',
+      'Or an iPhone or iPad with iOS or iPadOS 17 or later.',
     ],
     guidesTitle: 'Guides',
     guidesText: 'Facts and steps for each model, Mac memory size, task, document type and feature.',
@@ -707,25 +708,31 @@ export default {
           'Speak your message in Witlet for Mac. Speech is recognised on your Mac only, with no fallback to a server, and nothing is sent until you send the message.',
         title: 'Dictate your message on your Mac',
         intro:
-          'In Witlet you can speak a message and have it typed for you. Recognition has to happen on your Mac. If your Mac cannot do that for your language, Witlet says so and does not send the audio anywhere.',
+          'In Witlet you can speak a message and see the words appear in the message box as you talk. You choose the language you speak and download it once. After that, speech is recognised on your Mac, and the audio is never sent anywhere.',
         rows: [
           ['Starts with', 'The microphone in the message box, or Shift-Command-D'],
           ['Recognised', 'On your Mac only'],
-          ['Where the words go', 'Into the message box, at the cursor, when you stop'],
+          ['Languages', '95 languages and variants, each downloaded once (about 35 MB)'],
+          ['Where the words go', 'Into the message box, at the cursor, as you talk'],
           ['Kept', 'The text you send. No recording is kept.'],
-          ['Cancel', 'Escape throws the dictation away'],
-          ['Permissions', 'macOS asks for the microphone and speech recognition the first time'],
+          ['Cancel', 'Escape takes the dictated words out again'],
+          ['Options', 'Double-click the microphone to choose another microphone, the language or Hold to record'],
+          ['Permissions', 'macOS asks for the microphone the first time'],
         ],
         steps: [
           'Click the microphone in the message box, or press Shift-Command-D.',
-          'The first time, allow the microphone and speech recognition when macOS asks.',
-          'Speak. The words show as you talk.',
-          'Stop, and the words land in the message box. Edit them if you like, then send.',
+          'The first time, choose the language you speak and download it, then allow the microphone when macOS asks.',
+          'Speak. The words appear in the message box as you talk, and you can type at the same time.',
+          'Click the microphone again or press Return to stop. Edit the words if you like, then send.',
         ],
         faq: [
           {
             q: 'Is my voice sent to a server?',
-            a: 'No. Speech is recognised on your Mac, with no fallback to a server. If your Mac cannot recognise your language on the device, dictation is not available for it.',
+            a: 'No. Speech is recognised on your Mac, with no fallback to a server. Only the language download uses the internet, once.',
+          },
+          {
+            q: 'Which languages can I dictate in?',
+            a: '95 languages and variants. Change yours in Settings ▸ Voice, where you can also delete downloads. Speech is not available in Tagalog or Haitian Creole.',
           },
           {
             q: 'Is a recording kept?',
@@ -733,7 +740,81 @@ export default {
           },
           {
             q: 'Dictation does not start. What should I check?',
-            a: 'Check that Witlet is allowed to use the microphone and speech recognition in System Settings. The message box says which one is off and can open System Settings.',
+            a: 'Check that you have chosen a spoken language in Settings ▸ Voice, and that Witlet is allowed to use the microphone in System Settings. If the microphone is off, the message box says so and can open System Settings.',
+          },
+        ],
+      },
+      'voice-mode': {
+        label: 'Voice Mode',
+        metaTitle: 'Talk to an offline AI on Mac, iPhone and iPad — Witlet',
+        description:
+          'Have a hands-free conversation with an AI model in Witlet. It listens, answers aloud and stops when you cut in. Your voice stays on your device.',
+        title: 'Talk with your model, hands-free',
+        intro:
+          'In Voice Mode you talk with the model instead of typing. Witlet listens, sends what you said when you pause, and reads the answer aloud as it is written. Your voice is heard and spoken on your device only.',
+        rows: [
+          ['Starts with', 'The waveform button in the message box, or Control-Command-V on a Mac'],
+          ['Works on', 'Mac, iPhone and iPad'],
+          ['Languages', '95 languages and variants, each downloaded once (about 35 MB)'],
+          ['Interrupt', 'Talk over the answer and it stops'],
+          ['Kept', 'The words, in the chat. No recording is kept.'],
+          ['Settings', 'Settings ▸ Voice: the language, the voice and the speaking rate'],
+        ],
+        steps: [
+          'Open a chat and press the waveform button, or choose Chat ▸ Start Voice Chat on a Mac.',
+          'The first time, choose the language you speak and download it, then allow the microphone.',
+          'Talk. When you pause, Witlet sends what you said and reads the answer aloud.',
+          'Talk over it to cut in. When you finish, the whole conversation is in the chat.',
+        ],
+        faq: [
+          {
+            q: 'Is my voice sent to a server?',
+            a: 'No. Speech is turned into text on your device, and the answer is read by one of Apple’s voices on your device. No recording is kept.',
+          },
+          {
+            q: 'Does Voice Mode work offline?',
+            a: 'Yes, once a model and your language are downloaded.',
+          },
+          {
+            q: 'What if I stop talking?',
+            a: 'After about 30 seconds of silence Witlet pauses and turns the microphone off. Start it again when you are ready.',
+          },
+        ],
+      },
+      'iphone-ipad': {
+        label: 'iPhone and iPad',
+        metaTitle: 'Private, offline AI chat on iPhone and iPad — Witlet',
+        description:
+          'Run an AI model on your iPhone or iPad with Witlet. Chat offline, talk hands-free and ask about photos, scans and files. No account.',
+        title: 'Witlet on iPhone and iPad',
+        intro:
+          'Witlet runs AI models on iPhone and iPad as it does on a Mac. Setup checks the device, recommends models that fit its memory and downloads the one you pick. After that, chat works offline.',
+        rows: [
+          ['Needs', 'iOS or iPadOS 17 or later. Setup says so if the device cannot run a model.'],
+          ['Chats', 'On iPhone, swipe across the chat to open the list. On iPad it can stay beside the chat.'],
+          ['Attach', 'Photos, pictures you take, scanned documents and files'],
+          ['Speak', 'Tap the microphone to dictate, or hold it and let go when you are done'],
+          ['Cannot read', 'Word files. Export them as PDF first.'],
+          ['Only on the Mac', 'Library, Meetings, Quick Ask, Shortcuts and the local server'],
+        ],
+        steps: [
+          'Get Witlet from the App Store on your iPhone or iPad and open it.',
+          'Let setup check the device, then choose the kind of help you want.',
+          'Choose a recommended model and download it. The download carries on if you leave the app.',
+          'Chat, dictate or start a voice chat. It works in airplane mode too.',
+        ],
+        faq: [
+          {
+            q: 'Do my chats sync with my Mac?',
+            a: 'No. Chats stay on the device where you wrote them. You can export or share a chat yourself.',
+          },
+          {
+            q: 'Which models can my iPhone run?',
+            a: 'It depends on the memory iOS lets Witlet use. Devices with 4 GB get the smallest models only. Every model shows how well it fits before you download it.',
+          },
+          {
+            q: 'What happens if I leave the app during an answer?',
+            a: 'iOS stops the model in the background. What was written is kept, and you can continue the answer when you come back.',
           },
         ],
       },
@@ -872,10 +953,11 @@ export default {
           ['Export', 'Markdown, PDF or plain text, or Copy Notes'],
           ['Space needed', 'About 30 MB an hour'],
           ['Delete', 'Only the recording, or the whole meeting'],
-          ['Permissions', 'macOS asks for the microphone and speech recognition the first time'],
+          ['Language', 'Chosen before you start, with the button beside New Recording. Each is downloaded once.'],
+          ['Permissions', 'macOS asks for the microphone the first time'],
         ],
         steps: [
-          'Choose File ▸ New Recording, or press Control-Command-R. The first time, allow the microphone and speech recognition when macOS asks.',
+          'Choose the meeting’s language with the button beside New Recording. Then choose File ▸ New Recording, or press Control-Command-R, and allow the microphone when macOS asks the first time.',
           'Talk. The words show as they are heard, and you can pause at any time.',
           'Press Control-Command-R again to stop. The model your chat uses then writes the notes.',
           'Click a time in the notes or the transcript to play the recording from there. The notes can be wrong, so check them and edit what needs it.',
@@ -892,7 +974,7 @@ export default {
           },
           {
             q: 'Is the recording sent anywhere?',
-            a: 'No. Speech is recognised and the notes are written on your Mac. If macOS needs Apple’s speech model for your language, Witlet asks before that one-time download.',
+            a: 'No. Speech is recognised and the notes are written on your Mac. Only the language you choose is downloaded, once.',
           },
           {
             q: 'What if Witlet quits while recording?',

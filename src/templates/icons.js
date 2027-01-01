@@ -37,6 +37,7 @@ export const icon = {
   search: (className = 'icon') => svg('<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', className),
   share: (className = 'icon') => svg(PILLARS.share, className),
   phone: (className = 'icon') => svg('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>', className),
+  mic: (className = 'icon') => svg(PILLARS.mic, className),
   lock: () => svg(PILLARS.lock, 'icon'),
   wifi: () =>
     svg(

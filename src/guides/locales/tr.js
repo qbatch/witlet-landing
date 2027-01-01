@@ -39,18 +39,18 @@ export default {
     breadcrumbs: 'Buradasınız',
     languages: 'Bu sayfanın diğer dilleri',
     tagline: 'Zaten sahip olduğunuz Mac için özel yapay zekâ.',
-    trademark: 'Mac ve macOS, Apple Inc. şirketinin ticari markalarıdır.',
+    trademark: 'Mac, macOS, iPhone ve iPad, Apple Inc. şirketinin ticari markalarıdır.',
     factsTitle: 'Temel bilgiler',
     howTitle: 'Witlet’te nasıl yapılır',
     faqTitle: 'Sorular ve yanıtlar',
     relatedTitle: 'İlgili rehberler',
     allGuides: 'Tüm rehberler',
     checked: 'Bilgilerin Witlet kataloğuyla karşılaştırılarak denetlendiği tarih: {date}.',
-    getTitle: 'Witlet’i Mac’inize indirin',
+    getTitle: 'Witlet’i indirin',
     getText:
-      'Mac App Store’dan ücretsiz indirilir. macOS 14 Sonoma veya daha yenisini çalıştıran Apple silicon’lu (M1 veya daha yeni) bir Mac gerektirir. Hesap oluşturmanız gerekmez.',
-    storeCta: 'Mac App Store’da görüntüleyin',
-    wrongNote: 'Yanıtlar Mac’inizde çalışan bir modelden gelir. Yanlış olabilirler; önemli olan her şeyi kontrol edin.',
+      'App Store’dan ücretsiz indirilir. macOS 14 Sonoma veya daha yenisini çalıştıran Apple silicon’lu (M1 veya daha yeni) bir Mac ya da iOS veya iPadOS 17 veya daha yenisini çalıştıran bir iPhone veya iPad gerektirir. Hesap oluşturmanız gerekmez.',
+    storeCta: 'App Store’da görüntüle',
+    wrongNote: 'Yanıtlar aygıtınızda çalışan bir modelden gelir. Yanlış olabilirler; önemli olan her şeyi kontrol edin.',
   },
 
   notFound: {
@@ -66,7 +66,7 @@ export default {
     metaTitle: 'Witlet — Mac’iniz için özel, çevrimdışı yapay zekâ sohbeti',
     description:
       'Witlet Mac’inizi denetler, uygun yapay zekâ modellerini gösterip birini kurar. Çevrimdışı sohbet, PDF ve diğer belgelere soru, dikte, her uygulamadan soru.',
-    eyebrow: 'Apple silicon’lu Mac’ler için',
+    eyebrow: 'Mac, iPhone ve iPad için',
     title: 'Zaten sahip olduğunuz Mac’te çalışan özel yapay zekâ',
     subtitle:
       'Witlet Mac’inizi denetler, yapmak istediğiniz işe hangi yapay zekâ modellerinin uygun olduğunu gösterir ve birini kurar. Bir kez indirdikten sonra sohbet çevrimdışı çalışır ve yazdıklarınız Mac’inizde kalır.',
@@ -110,6 +110,7 @@ export default {
       'Apple silicon’lu (M1 veya daha yeni) bir Mac.',
       'macOS 14 Sonoma veya daha yenisi.',
       '8 GB bellek küçük modelleri çalıştırır. 16 GB veya daha fazlası daha rahattır.',
+      'Ya da iOS veya iPadOS 17 veya daha yenisini çalıştıran bir iPhone veya iPad.',
     ],
     guidesTitle: 'Rehberler',
     guidesText: 'Her model, Mac bellek boyutu, görev, belge türü ve özellik için bilgiler ve adımlar.',
@@ -699,25 +700,31 @@ export default {
           'Mac için Witlet’te mesajınızı söyleyin. Konuşma yalnızca Mac’inizde tanınır, sunucuya başvurulmaz ve siz mesajı gönderene kadar hiçbir şey gönderilmez.',
         title: 'Mesajınızı Mac’inizde dikte edin',
         intro:
-          'Witlet’te mesajınızı söyleyebilir, yazıya dökülmesini sağlayabilirsiniz. Tanıma Mac’inizde yapılmak zorundadır. Mac’iniz bunu diliniz için yapamıyorsa Witlet bunu söyler ve sesi hiçbir yere göndermez.',
+          'Witlet’te mesajınızı söyleyebilir, sözcüklerin siz konuştukça mesaj kutusunda belirdiğini görebilirsiniz. Konuştuğunuz dili seçer ve bir kez indirirsiniz. Ardından konuşma Mac’inizde tanınır ve ses hiçbir yere gönderilmez.',
         rows: [
           ['Nasıl başlar', 'Mesaj kutusundaki mikrofonla ya da Shift-Komut-D ile'],
           ['Tanıma', 'Yalnızca Mac’inizde'],
-          ['Sözcükler nereye gider', 'Durdurduğunuzda mesaj kutusuna, imlecin bulunduğu yere'],
+          ['Diller', '95 dil ve değişke, her biri bir kez indirilir (yaklaşık 35 MB)'],
+          ['Sözcükler nereye gider', 'Siz konuştukça mesaj kutusuna, imlecin bulunduğu yere'],
           ['Saklanan', 'Gönderdiğiniz metin. Ses kaydı saklanmaz.'],
-          ['Vazgeçme', 'Esc tuşu dikte edilenleri siler'],
-          ['İzinler', 'macOS ilk seferde mikrofon ve konuşma tanıma için izin ister'],
+          ['Vazgeçme', 'Esc tuşu dikte edilen sözcükleri geri alır'],
+          ['Seçenekler', 'Başka bir mikrofonu, dili ya da Kaydetmek için basılı tut’u seçmek için mikrofonu çift tıklayın'],
+          ['İzinler', 'macOS ilk seferde mikrofon için izin ister'],
         ],
         steps: [
           'Mesaj kutusundaki mikrofonu tıklayın ya da Shift-Komut-D tuşlarına basın.',
-          'İlk seferde, macOS sorduğunda mikrofona ve konuşma tanımaya izin verin.',
-          'Konuşun. Sözcükler siz konuştukça görünür.',
-          'Durdurun; sözcükler mesaj kutusuna yerleşir. İsterseniz düzenleyin, sonra gönderin.',
+          'İlk seferde konuştuğunuz dili seçip indirin, sonra macOS sorduğunda mikrofona izin verin.',
+          'Konuşun. Sözcükler siz konuştukça mesaj kutusunda belirir; aynı anda yazabilirsiniz de.',
+          'Durdurmak için mikrofonu yeniden tıklayın ya da Return tuşuna basın. İsterseniz sözcükleri düzenleyin, sonra gönderin.',
         ],
         faq: [
           {
             q: 'Sesim bir sunucuya gönderiliyor mu?',
-            a: 'Hayır. Konuşma Mac’inizde tanınır ve sunucuya başvurulmaz. Mac’iniz dilinizi aygıtta tanıyamıyorsa o dil için dikte kullanılamaz.',
+            a: 'Hayır. Konuşma Mac’inizde tanınır ve sunucuya başvurulmaz. İnternet yalnızca dili indirmek için bir kez kullanılır.',
+          },
+          {
+            q: 'Hangi dillerde dikte edebilirim?',
+            a: '95 dil ve değişkede. Dilinizi Ayarlar ▸ Ses bölümünde değiştirebilir, indirilenleri de orada silebilirsiniz. Konuşma, Tagalogca ve Haiti Kreyolu için kullanılamaz.',
           },
           {
             q: 'Ses kaydı saklanıyor mu?',
@@ -725,7 +732,81 @@ export default {
           },
           {
             q: 'Dikte başlamıyor. Neyi kontrol etmeliyim?',
-            a: 'Sistem Ayarları’nda Witlet’in mikrofonu ve konuşma tanımayı kullanmasına izin verildiğini kontrol edin. Mesaj kutusu hangisinin kapalı olduğunu söyler ve Sistem Ayarları’nı açabilir.',
+            a: 'Ayarlar ▸ Ses bölümünde bir konuşulan dil seçtiğinizi ve Sistem Ayarları’nda Witlet’in mikrofonu kullanmasına izin verildiğini kontrol edin. Mikrofon kapalıysa mesaj kutusu bunu söyler ve Sistem Ayarları’nı açabilir.',
+          },
+        ],
+      },
+      'voice-mode': {
+        label: 'Ses Modu',
+        metaTitle: 'Mac, iPhone ve iPad’de çevrimdışı yapay zekâyla konuşma — Witlet',
+        description:
+          'Witlet’te bir yapay zekâ modeliyle eller serbest konuşun. Dinler, sesli yanıt verir ve araya girdiğinizde durur. Sesiniz aygıtınızda kalır.',
+        title: 'Modelinizle eller serbest konuşun',
+        intro:
+          'Ses Modu’nda yazmak yerine modelle konuşursunuz. Witlet dinler, duraksadığınızda söylediklerinizi gönderir ve yanıtı yazılırken sesli okur. Her şey yalnızca aygıtınızda olur.',
+        rows: [
+          ['Nasıl başlar', 'Mesaj kutusundaki ses dalgası düğmesiyle ya da Mac’te Kontrol-Komut-V ile'],
+          ['Nerede çalışır', 'Mac, iPhone ve iPad'],
+          ['Diller', '95 dil ve değişke, her biri bir kez indirilir (yaklaşık 35 MB)'],
+          ['Araya girme', 'Yanıt sırasında konuşun, yanıt durur'],
+          ['Saklanan', 'Sözcükler, sohbette. Ses kaydı saklanmaz.'],
+          ['Ayarlar', 'Ayarlar ▸ Ses: dil, ses ve konuşma hızı'],
+        ],
+        steps: [
+          'Bir sohbet açıp ses dalgası düğmesine basın ya da Mac’te Sohbet ▸ Sesli Sohbet Başlat’ı seçin.',
+          'İlk seferde konuştuğunuz dili seçin, indirin ve mikrofona izin verin.',
+          'Konuşun. Duraksadığınızda Witlet söylediklerinizi gönderir ve yanıtı sesli okur.',
+          'Araya girmek için konuşmanız yeter. Bitirdiğinizde konuşmanın tamamı sohbettedir.',
+        ],
+        faq: [
+          {
+            q: 'Sesim bir sunucuya gönderiliyor mu?',
+            a: 'Hayır. Konuşma aygıtınızda metne dönüştürülür, yanıtı da Apple’ın seslerinden biri aygıtınızda okur. Ses kaydı saklanmaz.',
+          },
+          {
+            q: 'Ses Modu çevrimdışı çalışır mı?',
+            a: 'Evet, bir model ve diliniz indirildikten sonra çalışır.',
+          },
+          {
+            q: 'Konuşmayı bırakırsam ne olur?',
+            a: 'Yaklaşık 30 saniyelik sessizlikten sonra Witlet duraklar ve mikrofonu kapatır. Hazır olduğunuzda yeniden başlatın.',
+          },
+        ],
+      },
+      'iphone-ipad': {
+        label: 'iPhone ve iPad',
+        metaTitle: 'iPhone ve iPad’de özel, çevrimdışı yapay zekâ — Witlet',
+        description:
+          'Witlet ile iPhone’unuzda ya da iPad’inizde yapay zekâ modeli çalıştırın. Çevrimdışı sohbet edin; fotoğraf, tarama ve dosyaları sorun. Hesap gerekmez.',
+        title: 'iPhone ve iPad’de Witlet',
+        intro:
+          'Witlet, yapay zekâ modellerini iPhone ve iPad’de de Mac’teki gibi çalıştırır. Kurulum aygıtı denetler, belleğine uyan modelleri önerir ve seçtiğinizi indirir. Ardından sohbet çevrimdışı çalışır.',
+        rows: [
+          ['Gereken', 'iOS ya da iPadOS 17 veya daha yenisi. Aygıt model çalıştıramıyorsa kurulum bunu söyler.'],
+          ['Sohbetler', 'iPhone’da listeyi açmak için sohbeti kaydırın. iPad’de liste sohbetin yanında durabilir.'],
+          ['Ekleme', 'Fotoğraflar, kamerayla çektikleriniz, taranan belgeler ve dosyalar'],
+          ['Konuşma', 'Dikte için mikrofona dokunun ya da basılı tutup bitince bırakın'],
+          ['Okuyamadığı', 'Word dosyaları. Önce PDF olarak dışa aktarın.'],
+          ['Yalnızca Mac’te', 'Kitaplık, Toplantılar, Quick Ask, Kestirmeler ve yerel sunucu'],
+        ],
+        steps: [
+          'iPhone’unuzda ya da iPad’inizde Witlet’i App Store’dan indirip açın.',
+          'Kurulumun aygıtı denetlemesini bekleyin, sonra istediğiniz yardım türünü seçin.',
+          'Önerilen bir modeli seçip indirin. Uygulamadan çıksanız da indirme sürer.',
+          'Yazın, dikte edin ya da sesli sohbet başlatın. Uçak modunda da çalışır.',
+        ],
+        faq: [
+          {
+            q: 'Sohbetlerim Mac’imle eşzamanlanır mı?',
+            a: 'Hayır. Sohbetler yazdığınız aygıtta kalır. Bir sohbeti kendiniz dışa aktarabilir ya da paylaşabilirsiniz.',
+          },
+          {
+            q: 'iPhone’um hangi modelleri çalıştırabilir?',
+            a: 'Bu, iOS’in Witlet’e kullandırdığı belleğe bağlıdır. 4 GB’lık aygıtlara yalnızca en küçük modeller sunulur. Her model, indirmeden önce ne kadar uyduğunu gösterir.',
+          },
+          {
+            q: 'Yanıt sırasında uygulamadan çıkarsam ne olur?',
+            a: 'iOS arka planda modeli durdurur. Yazılanlar saklanır ve döndüğünüzde yanıtı sürdürebilirsiniz.',
           },
         ],
       },
@@ -870,10 +951,11 @@ export default {
           ['Dışa aktarma', 'Markdown, PDF ya da düz metin veya Notları Kopyala'],
           ['Gereken alan', 'Saatte yaklaşık 30 MB'],
           ['Silme', 'Yalnızca kayıt ya da toplantının tamamı'],
-          ['İzinler', 'macOS ilk seferde mikrofon ve konuşma tanıma için izin ister'],
+          ['Dil', 'Başlamadan önce, Yeni Kayıt’ın yanındaki düğmeyle seçilir. Her biri bir kez indirilir.'],
+          ['İzinler', 'macOS ilk seferde mikrofon için izin ister'],
         ],
         steps: [
-          'Dosya ▸ Yeni Kayıt’ı seçin ya da Kontrol-Komut-R tuşlarına basın. İlk seferde, macOS sorduğunda mikrofona ve konuşma tanımaya izin verin.',
+          'Yeni Kayıt’ın yanındaki düğmeyle toplantının dilini seçin. Sonra Dosya ▸ Yeni Kayıt’ı seçin ya da Kontrol-Komut-R tuşlarına basın ve macOS ilk seferde sorduğunda mikrofona izin verin.',
           'Konuşun. Sözcükler duyuldukça görünür ve istediğiniz an duraklatabilirsiniz.',
           'Durdurmak için yeniden Kontrol-Komut-R tuşlarına basın. Ardından sohbetinizin kullandığı model notları yazar.',
           'Kaydı bir yerden dinlemek için notlardaki ya da metin dökümündeki zamanı tıklayın. Notlar yanlış olabilir; denetleyin ve gerekeni düzenleyin.',
@@ -890,7 +972,7 @@ export default {
           },
           {
             q: 'Kayıt bir yere gönderiliyor mu?',
-            a: 'Hayır. Konuşma Mac’inizde tanınır, notlar da orada yazılır. macOS diliniz için Apple’ın konuşma modeline ihtiyaç duyarsa Witlet bu tek seferlik indirmeden önce size sorar.',
+            a: 'Hayır. Konuşma Mac’inizde tanınır, notlar da orada yazılır. Yalnızca seçtiğiniz dil bir kez indirilir.',
           },
           {
             q: 'Kayıt sırasında Witlet kapanırsa ne olur?',

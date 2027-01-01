@@ -42,13 +42,13 @@
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -6px var(--accent-line);
+  background: var(--action);
+  color: var(--action-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 16px -6px var(--line-strong);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .btn-secondary {
@@ -200,8 +200,8 @@
   gap: 6px;
   padding: 3px 9px 3px 7px;
   border-radius: var(--radius-pill);
-  background: var(--fit-soft);
-  color: var(--fit);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.01em;

@@ -15,14 +15,20 @@ export const config = {
   siteUrl: 'https://witlet.lixul.com',
 
   /** Shown on the privacy policy, terms and support page. */
-  policyUpdated: '23 December 2026',
+  policyUpdated: '1 January 2027',
 
   /**
    * Is version 1.2.0 (iPhone and iPad, Voice Mode) live on the App Store? While this is false the
    * page says "Coming soon" for them and describes a Mac app. Set it to true on release day: the
    * badges, the hero, the requirements, the FAQ and the search data follow.
    */
-  mobileLive: false,
+  mobileLive: true,
+
+  /** Spoken languages in 1.3.0 and the size of one download: speech-packs.json in the app. */
+  speech: {
+    languages: 95,
+    download: 'about 35 MB',
+  },
 
   requirements: {
     chip: 'Apple silicon (M1 or newer)',

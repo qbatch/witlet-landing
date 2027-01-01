@@ -1011,8 +1011,8 @@
   display: inline-flex;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--action);
+  color: var(--action-ink);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1222,7 +1222,7 @@
 .pane-foot-icon {
   width: 16px;
   height: 16px;
-  color: var(--fit);
+  color: var(--accent);
   stroke-width: 2.2;
 }
 
@@ -1421,7 +1421,7 @@
 .chat-bytes {
   font-size: 11px;
   font-weight: 650;
-  color: var(--fit);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -1886,7 +1886,7 @@
 .hl-source .icon {
   width: 14px;
   height: 14px;
-  color: var(--fit);
+  color: var(--accent);
 }
 
 .hl-source em {
@@ -2068,8 +2068,8 @@
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: var(--fit-soft);
-  color: var(--fit);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .hl-share {
@@ -2091,9 +2091,9 @@
   margin-top: var(--space-4);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 900px) {
   .upcoming {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2106,6 +2106,14 @@
   border-radius: var(--radius-lg);
   background: var(--tile);
   color: #f3f5ff;
+}
+
+/* Three across: the mark goes above the words. */
+@media (min-width: 900px) {
+  .upcoming-item {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
 }
 
 .upcoming-item h3 {
@@ -2240,7 +2248,7 @@
 }
 
 .privacy-points .icon {
-  color: var(--fit);
+  color: var(--accent);
   stroke-width: 2;
 }
 
@@ -2320,7 +2328,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--fit);
+  background: var(--accent);
 }
 
 .bytes-pulse::after {
@@ -2328,7 +2336,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--fit);
+  background: var(--accent);
   animation: calm-pulse 2.4s var(--ease-out) infinite;
   animation-play-state: paused;
 }
@@ -2381,7 +2389,7 @@
 .privacy.is-offline .wifi-dot { transition-delay: 270ms; }
 
 .icon-airplane {
-  color: var(--fit);
+  color: var(--accent);
   opacity: 0;
   transform: translateX(-6px) scale(0.8);
   transition:
@@ -2649,12 +2657,15 @@
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.2);
   --bg-elev: #161c45;
-  --accent: #a9bbff;
-  --accent-hover: #c0ceff;
-  --accent-ink: #0a1238;
-  --accent-soft: rgba(169, 187, 255, 0.14);
+  --action: #fbfbf9;
+  --action-hover: #dcdee2;
+  --action-ink: #0e1012;
+  --accent: #b1a9ff;
+  --accent-hover: #c8c2ff;
+  --accent-ink: #14123a;
+  --accent-soft: rgba(177, 169, 255, 0.14);
   --accent-line: rgba(10, 18, 56, 0.6);
-  --fit: #5fe0bd;
+  --fit: #6fdd97;
   --glow-1: rgba(90, 180, 240, 0.3);
   --glow-2: rgba(190, 100, 240, 0.28);
   --glow-3: rgba(90, 120, 250, 0.26);
