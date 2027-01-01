@@ -199,6 +199,8 @@ function shortlistTable() {
     </div>`;
 }
 
+const upcomingMark = { voice: () => waveform(), speech: () => icon.mic(), mobile: () => icon.phone() };
+
 /** The big features. Illustrations are decorative: the text beside each says the same thing. */
 export function highlights() {
   const h = content.highlights;
@@ -222,7 +224,7 @@ export function highlights() {
           .map(
             (item, i) => `
           <li class="upcoming-item" data-reveal style="--i:${i}">
-            <span class="upcoming-mark" aria-hidden="true">${item.id === 'voice' ? waveform() : icon.phone()}</span>
+            <span class="upcoming-mark" aria-hidden="true">${upcomingMark[item.id]()}</span>
             <div>
               <span class="upcoming-badge">${esc(up.badge)}</span>
               <h3>${esc(item.title)}</h3>

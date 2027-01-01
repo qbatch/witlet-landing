@@ -14,8 +14,9 @@ import { config } from './config.js';
 
 const name = config.productName;
 const req = config.requirements;
-/** Version 1.2.0 is out: iPhone, iPad and Voice Mode are no longer "coming soon". */
+/** iPhone, iPad and Voice Mode are out, so they are no longer "coming soon". */
 const mobile = config.mobileLive;
+const spoken = config.speech;
 
 /** The job cards. Same ids and order as Job.swift in the Mac app. */
 export const jobs = [
@@ -29,8 +30,8 @@ export const jobs = [
 
 export const content = {
   meta: {
-    title: `Private AI chat for Mac that works offline — ${name}`,
-    description: `${name} sets up an AI model that fits your Mac. Chat offline, ask your own files, get meeting notes and ask from any app. No account.`,
+    title: `Private AI chat for Mac, iPhone and iPad — ${name}`,
+    description: `${name} sets up an AI model that fits your Mac, iPhone or iPad. Chat offline, talk hands-free, ask your own files and get meeting notes. No account.`,
     ogImage: '/og-image.png',
     ogImageAlt: `${name}: private AI that just works on the Mac you already own.`,
   },
@@ -55,7 +56,7 @@ export const content = {
   hero: {
     eyebrow: mobile ? 'For Mac, iPhone and iPad' : 'For Macs with Apple silicon',
     title: 'Private AI that just works on the Mac you already own.',
-    subtitle: `Chat, ask your own files and get meeting notes, all on your Mac. ${name} finds the AI models that fit it and sets one up. No account, and no technical questions.`,
+    subtitle: `Chat, ask your own files and get meeting notes, all on your Mac. ${name} finds the AI models that fit it and sets one up. On iPhone and iPad too. No account, and no technical questions.`,
     primaryCta: 'Get the app',
     secondaryCta: 'See how it works',
     note: 'No account. Works offline after one download.',
@@ -269,9 +270,14 @@ export const content = {
           text: 'Talk with your model hands-free. It listens, answers aloud and stops when you cut in. No recording is kept.',
         },
         {
+          id: 'speech',
+          title: 'Speak in your own language',
+          text: `A new speech engine with ${spoken.languages} languages and variants. Choose yours, download it once (${spoken.download}), and your words appear in the message as you talk.`,
+        },
+        {
           id: 'mobile',
           title: `${name} on iPhone and iPad`,
-          text: 'The same private chat in your pocket, with photos, scans and files. It picks a model that fits the device.',
+          text: 'The same private chat in your pocket, with photos, scans and files. Swipe across for your chats, or hold the microphone to dictate.',
         },
       ],
     },
@@ -295,13 +301,17 @@ export const content = {
     title: 'A normal chat, once the model is on your Mac.',
     intro: 'Everything here is in the app. Nothing is locked behind a subscription.',
     items: [
-      { icon: 'mic', title: 'Dictate on this Mac', text: 'Speak into the message box. The words stay here, and nothing is sent until you send the message.' },
+      {
+        icon: 'mic',
+        title: 'Dictate on this Mac',
+        text: `Your words appear in the message box as you talk, in any of ${spoken.languages} languages and variants. Nothing is sent until you send the message.`,
+      },
       { icon: 'photo', title: 'Show it pictures', text: 'Any model can work with the text in a picture. One that can see takes up to four pictures a message.' },
       { icon: 'doc', title: 'Ask about documents', text: 'Attach PDFs, Word files, spreadsheets and more. They’re read on your Mac, and answers point to the page they come from.' },
       { icon: 'chats', title: 'Keep several chats', text: 'Search, rename, pin and archive them. Group the ones that belong together into projects.' },
       { icon: 'bolt', title: 'Ask from any app', text: 'Select text and choose Ask Witlet from the Services menu, or press Control-Option-Command-Space. A small panel answers over the app you’re in.' },
       { icon: 'share', title: 'Share and export', text: 'Save or share a chat as plain text, Markdown or a PDF. Export All Chats keeps a copy of everything in one file.' },
-      { icon: 'globe', title: 'In your language', text: 'The app comes in 13 languages, including Arabic with a right-to-left layout.' },
+      { icon: 'globe', title: 'In your language', text: `The app comes in ${mobile ? 18 : 13} languages, including Arabic with a right-to-left layout.` },
       { icon: 'keys', title: 'Shortcuts for the rest', text: 'A command palette with Command-K, and every shortcut listed with Command-slash.' },
       { icon: 'meter', title: 'See when a chat fills up', text: 'A small meter shows how much of the conversation the model can still hold.' },
       { icon: 'models', title: 'Manage models', text: 'See type, fit, memory, size and licence. Filter to what’s downloaded. Remove one when you want the space back.' },
@@ -364,7 +374,7 @@ export const content = {
         q: mobile ? 'Which devices work?' : 'Which Macs work?',
         a: `A Mac with ${req.chip}, running ${req.os}. ${req.minMemory} of memory works for small models. ${req.recommendedMemory} or more is more comfortable.${
           mobile
-            ? ` Or an iPhone or iPad with ${req.mobileOs}. Setup checks the device, and says so if it can’t run a model.`
+            ? ` Or an iPhone or iPad with ${req.mobileOs}. Setup checks the device, and says so if it can’t run a model. The Library, meetings, Quick Ask and Shortcuts are only on the Mac.`
             : ' Versions for iPhone and iPad are on the way.'
         }`,
       },
@@ -455,7 +465,7 @@ export const content = {
             'The text read from documents, photos and scans you attached. The chat keeps the text, not the original file.',
             'On the Mac, meeting recordings with their transcripts and notes, and the Library’s index of the folders you add. The app never changes the files in those folders.',
             'Your settings, how far you got in setup, and the model licences you accepted.',
-            'The models you downloaded.',
+            'The models you downloaded, including any for speech.',
           ],
         },
         {
@@ -467,9 +477,9 @@ export const content = {
         {
           heading: 'Your voice',
           paragraphs: [
-            'Dictation, voice chat and, on the Mac, Meetings use the microphone only while you use them. Your speech is turned into text on your device, by Apple’s on-device speech recognition or by a speech model if you choose to download one. If your device can’t do that for your language, the app says so and does not send the audio anywhere.',
+            'Dictation, voice chat and, on the Mac, Meetings use the microphone only while you use them. Your speech is turned into text on your device. From version 1.3, a speech model for the language you choose does this, and you download it once. Before version 1.3, Apple’s on-device speech recognition does it, or a speech model if you choose to download one. If speech isn’t available in your language, the app says so and does not send the audio anywhere.',
             'Dictation and voice chat keep no recording. Meetings keeps its recording on your Mac until you delete it.',
-            'The first time, your device asks you to allow the microphone and speech recognition. You can turn either off in your device’s settings.',
+            'The first time, your device asks you to allow the microphone and, before version 1.3, speech recognition. You can turn either off in your device’s settings.',
           ],
         },
         {
@@ -483,7 +493,7 @@ export const content = {
           heading: 'When the app uses the network',
           paragraphs: ['Chatting doesn’t use the network. The app connects to the internet for these things:'],
           list: [
-            'Downloading models. Models you choose, including optional search and speech models, come from Hugging Face. We add no account and no information about you. Hugging Face can see an ordinary download request, including your IP address, and handles it under its own privacy policy.',
+            'Downloading models. Models you choose, including optional search and speech models, come from Hugging Face. We add no account and no information about you. Hugging Face can see an ordinary download request, including your IP address and the file asked for, and handles it under its own privacy policy.',
             `The list of models. At most once a day, the app gets a small signed list from ${config.siteUrl.replace('https://', '')}. The request has no cookies and nothing about you or your device beyond what any web request shows, such as your IP address.`,
             'Help & Support, when you use it, and reply notifications if you allow them.',
           ],
@@ -556,7 +566,7 @@ export const content = {
     terms: {
       path: config.links.terms,
       metaTitle: `Terms of use — ${name}`,
-      metaDescription: `The user agreement for ${name} on the Mac and for this website. Your chats stay on your Mac. Answers can be wrong.`,
+      metaDescription: `The user agreement for ${name} on Mac, iPhone and iPad and for this website. Your chats stay on your device. Answers can be wrong.`,
       eyebrow: 'Terms of use',
       title: `The agreement for using ${name}`,
       updated: `Last updated ${config.policyUpdated}`,
@@ -571,16 +581,16 @@ export const content = {
         {
           heading: 'What you get',
           paragraphs: [
-            `${name} checks your Mac, helps you choose an AI model, downloads that model, and runs it on your Mac. After the download, chat works without a connection.`,
+            `${name} checks your Mac, iPhone or iPad, helps you choose an AI model, downloads that model, and runs it on that device. After the download, chat works without a connection.`,
             'There is no account. We don’t promise a particular model will always be available to download, or that a future version of the app will offer the same list.',
           ],
         },
         {
           heading: 'Your chats stay yours',
           paragraphs: [
-            'Conversations, the text of attached documents, attached pictures, meeting recordings and notes, and dictated text are stored on your Mac, not by us. You are responsible for them, including anything confidential you type, and for your own backups. Export All Chats can save a copy. Removing the app, or removing its data, can delete them.',
+            'Conversations, the text of attached documents, attached pictures, meeting recordings and notes, and dictated text are stored on your device, not by us. You are responsible for them, including anything confidential you type, and for your own backups. Export All Chats can save a copy. Removing the app, or removing its data, can delete them.',
             'When you share or export a chat, the file or message goes where you send it. Once it leaves the app, it is up to you and the app you shared it with.',
-            'Dictation writes text into the message box. It does not send audio off your Mac. Pictures you attach are prepared on your Mac and saved with the chat.',
+            'Dictation and voice chat turn speech into text on your device and do not send audio anywhere. Pictures you attach are prepared on your device and saved with the chat.',
           ],
         },
         {
@@ -593,7 +603,7 @@ export const content = {
         {
           heading: 'Answers can be wrong',
           paragraphs: [
-            'Answers come from a model running on your Mac. They can be wrong, incomplete, or unsuitable. Check anything important. The app is not a lawyer, a doctor, a financial adviser, or a substitute for your own judgment, and it isn’t an official source for exams, contracts, or professional work.',
+            'Answers come from a model running on your device. They can be wrong, incomplete, or unsuitable. Check anything important. The app is not a lawyer, a doctor, a financial adviser, or a substitute for your own judgment, and it isn’t an official source for exams, contracts, or professional work.',
           ],
         },
         {
@@ -612,7 +622,7 @@ export const content = {
         {
           heading: 'The website',
           paragraphs: [
-            'The pages on this site describe the app. Illustrations, including the memory examples, are examples. The app measures your actual Mac. We can change or remove pages, including these terms, and the date at the top will change when these terms change.',
+            'The pages on this site describe the app. Illustrations, including the memory examples, are examples. The app measures your actual device. We can change or remove pages, including these terms, and the date at the top will change when these terms change.',
           ],
         },
         {
@@ -634,14 +644,14 @@ export const content = {
     support: {
       path: config.links.support,
       metaTitle: `Support — ${name}`,
-      metaDescription: `Answers for ${name} on the Mac: setup, offline chat, documents, the Library, meetings, asking from other apps, exporting, models, and privacy.`,
+      metaDescription: `Answers for ${name} on Mac, iPhone and iPad: setup, offline chat, voice, documents, the Library, meetings, exporting, models and privacy.`,
       eyebrow: 'Support',
       title: `Help with ${name}`,
       updated: `Last updated ${config.policyUpdated}`,
-      intro: `Short answers for setup, everyday chat, and privacy. To reach us, open ${name} and choose Help ▸ Contact Support.`,
+      intro: `Short answers for setup, everyday chat, and privacy. To reach us, open ${name} and choose Help ▸ Contact Support, or Settings ▸ About on iPhone and iPad.`,
       contactTitle: 'Still stuck?',
       contactText:
-        'Tell us which macOS version you are on, what you expected to happen, and the words on the screen if there are any. Your chats are not included unless you choose to describe them.',
+        'Tell us which device and system version you are on, what you expected to happen, and the words on the screen if there are any. Your chats are not included unless you choose to describe them.',
       items: [
         {
           q: 'Is it really offline?',
@@ -652,8 +662,12 @@ export const content = {
           a: `Choose Help ▸ Contact Support, or Settings ▸ About ▸ Contact Support. Describe what happened, and add a picture if it helps. You can include a short list of what ${name} was doing, and review it first. It never has your chats, documents or anything you typed in a chat. Replies appear under My tickets in the same window. No email address is needed.`,
         },
         {
-          q: 'Which Macs work?',
-          a: `A Mac with ${req.chip}, running ${req.os}. Intel Macs are not supported. ${req.minMemory} of memory is enough for small models. ${req.recommendedMemory} or more is more comfortable, especially for longer chats and for code or summaries.`,
+          q: 'Which devices work?',
+          a: `A Mac with ${req.chip}, running ${req.os}. Intel Macs are not supported. ${req.minMemory} of memory is enough for small models. ${req.recommendedMemory} or more is more comfortable, especially for longer chats and for code or summaries. Or an iPhone or iPad with ${req.mobileOs}. Setup says so if the device doesn’t have enough memory for a model.`,
+        },
+        {
+          q: 'What is different on iPhone and iPad?',
+          a: `Chat, assistants, projects, pictures, documents, exporting, dictation and Voice Mode work there too. On iPhone, swipe across the chat or tap the menu button to open your chats, and tap outside the message box to close the keyboard. Tap the microphone to dictate, or hold it and let go when you’re done: slide left to cancel, or right to carry on hands-free. The paperclip adds photos, scans and files, but not Word files. The Library, meetings, Quick Ask, Shortcuts and the local server are only on the Mac.`,
         },
         {
           q: 'What are the five setup steps?',
@@ -681,7 +695,15 @@ export const content = {
         },
         {
           q: 'How do I dictate?',
-          a: 'Click the microphone in the message box, or press Shift-Command-D. Words show as you talk. Stop, and they land in the box at the cursor. They are not sent until you send the message. Escape throws the dictation away. Recognition runs on your Mac only. The first time, macOS asks for the microphone and for speech recognition. If either is off, the message box tells you and can open System Settings.',
+          a: `Click the microphone in the message box, or press Shift-Command-D. The first time, choose the language you speak: it downloads once, ${spoken.download}. Words appear at the cursor as you talk, and you can type at the same time. Click Stop or press Return to keep them, or press Escape to take them out. They are not sent until you send the message. Double-click or right-click the microphone to choose another microphone, change the language, or record only while you hold the button. Recognition runs on your Mac only. If the microphone is off for ${name}, the message box tells you and can open System Settings.`,
+        },
+        {
+          q: 'Which languages can I speak?',
+          a: `${spoken.languages} languages and variants, for dictation, Voice Mode and meetings. ${name} never guesses: you choose one, and it downloads once, ${spoken.download}. Change it where you speak, or in Settings ▸ Voice, which also lists the downloaded languages and deletes them. Meetings has its own language. Speech isn’t available in Tagalog or Haitian Creole, but typing is.`,
+        },
+        {
+          q: 'How do I start a voice chat?',
+          a: `Press the waveform button in the message box, or on a Mac choose Chat ▸ Start Voice Chat (Control-Command-V). Talk, and pause when you’re done: ${name} sends what you said and reads the answer aloud. Talk over it to cut in. After about 30 seconds of silence it pauses and turns the microphone off. Everything said is in the chat as text, and no recording is kept. Choose the voice and how fast it talks in Settings ▸ Voice.`,
         },
         {
           q: 'Can it look at pictures?',
@@ -697,7 +719,7 @@ export const content = {
         },
         {
           q: 'How do I record a meeting?',
-          a: `Choose File ▸ New Recording (Control-Command-R). Words show as they are heard. When you stop, the model writes a summary, key points, decisions, action items and open questions, each with the time it was said. Click a time to play the recording from there. Export the notes as Markdown, PDF or plain text. ${name} records the microphone only, not the sound other apps play, so use your speakers on a call. Recording people may need their consent where you are.`,
+          a: `Choose File ▸ New Recording (Control-Command-R). Set the language with the button beside New Recording before you start. Words show as they are heard. When you stop, the model writes a summary, key points, decisions, action items and open questions, each with the time it was said. Click a time to play the recording from there. Export the notes as Markdown, PDF or plain text. ${name} records the microphone only, not the sound other apps play, so use your speakers on a call. Recording people may need their consent where you are.`,
         },
         {
           q: 'Can I hand it a PDF or a Word file?',

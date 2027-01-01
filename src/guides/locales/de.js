@@ -39,19 +39,18 @@ export default {
     breadcrumbs: 'Du bist hier',
     languages: 'Diese Seite in anderen Sprachen',
     tagline: 'Private KI für den Mac, den du schon hast.',
-    trademark: 'Mac und macOS sind Marken von Apple Inc.',
+    trademark: 'Mac, macOS, iPhone und iPad sind Marken von Apple Inc.',
     factsTitle: 'Die Fakten',
     howTitle: 'So geht es in Witlet',
     faqTitle: 'Fragen und Antworten',
     relatedTitle: 'Verwandte Anleitungen',
     allGuides: 'Alle Anleitungen',
     checked: 'Fakten am {date} mit dem Witlet-Katalog abgeglichen.',
-    getTitle: 'Witlet für deinen Mac laden',
+    getTitle: 'Witlet laden',
     getText:
-      'Kostenloser Download im Mac App Store. Benötigt einen Mac mit Apple Silicon (M1 oder neuer) und macOS 14 Sonoma oder neuer. Kein Account nötig.',
-    storeCta: 'Im Mac App Store ansehen',
-    wrongNote:
-      'Antworten stammen von einem Modell, das auf deinem Mac läuft. Sie können falsch sein, prüfe also alles Wichtige.',
+      'Kostenloser Download im App Store. Benötigt einen Mac mit Apple Silicon (M1 oder neuer) und macOS 14 Sonoma oder neuer, oder ein iPhone oder iPad mit iOS oder iPadOS 17 oder neuer. Kein Account nötig.',
+    storeCta: 'Im App Store ansehen',
+    wrongNote: 'Antworten stammen von einem Modell, das auf deinem Gerät läuft. Sie können falsch sein, also prüfe alles Wichtige.',
   },
 
   notFound: {
@@ -67,7 +66,7 @@ export default {
     metaTitle: 'Witlet — privater Offline-KI-Chat für deinen Mac',
     description:
       'Witlet prüft deinen Mac, zeigt passende KI-Modelle und richtet eines ein. Offline chatten, Fragen zu PDFs und Dokumenten, diktieren, aus jeder App fragen.',
-    eyebrow: 'Für Macs mit Apple Silicon',
+    eyebrow: 'Für Mac, iPhone und iPad',
     title: 'Private KI, die auf dem Mac läuft, den du schon hast',
     subtitle:
       'Witlet prüft deinen Mac, zeigt, welche KI-Modelle zu deiner Aufgabe passen, und richtet eines ein. Nach einem Download funktioniert der Chat offline, und was du tippst, bleibt auf deinem Mac.',
@@ -111,6 +110,7 @@ export default {
       'Einen Mac mit Apple Silicon (M1 oder neuer).',
       'macOS 14 Sonoma oder neuer.',
       'Mit 8 GB Arbeitsspeicher laufen kleine Modelle. 16 GB oder mehr sind komfortabler.',
+      'Oder ein iPhone oder iPad mit iOS oder iPadOS 17 oder neuer.',
     ],
     guidesTitle: 'Anleitungen',
     guidesText: 'Fakten und Schritte zu jedem Modell, jeder Speichergröße, Aufgabe, Dokumentart und Funktion.',
@@ -713,25 +713,31 @@ export default {
           'Sprich deine Nachricht in Witlet für Mac. Erkannt wird sie nur auf deinem Mac, ohne Ausweichen auf einen Server, und nichts geht raus, bevor du sendest.',
         title: 'Deine Nachricht auf deinem Mac diktieren',
         intro:
-          'In Witlet kannst du eine Nachricht sprechen und sie für dich tippen lassen. Die Erkennung muss auf deinem Mac stattfinden. Kann dein Mac das für deine Sprache nicht, sagt Witlet das und sendet die Aufnahme nirgendwohin.',
+          'In Witlet kannst du eine Nachricht sprechen, und die Wörter erscheinen im Nachrichtenfeld, während du redest. Du wählst die Sprache, die du sprichst, und lädst sie einmal. Danach wird Sprache auf deinem Mac erkannt, und die Aufnahme wird nirgendwohin gesendet.',
         rows: [
           ['Startet mit', 'Dem Mikrofon im Nachrichtenfeld oder Umschalt-Befehl-D'],
           ['Erkannt', 'Nur auf deinem Mac'],
-          ['Wohin die Wörter gehen', 'Ins Nachrichtenfeld, an die Einfügemarke, sobald du stoppst'],
+          ['Sprachen', '95 Sprachen und Varianten, jede wird einmal geladen (etwa 35 MB)'],
+          ['Wohin die Wörter gehen', 'Ins Nachrichtenfeld, an die Einfügemarke, während du sprichst'],
           ['Aufbewahrt', 'Der Text, den du sendest. Es wird keine Aufnahme aufbewahrt.'],
-          ['Abbrechen', 'Esc verwirft das Diktat'],
-          ['Berechtigungen', 'macOS fragt beim ersten Mal nach Mikrofon und Spracherkennung'],
+          ['Abbrechen', 'Esc nimmt die diktierten Wörter wieder heraus'],
+          ['Optionen', 'Doppelklicke auf das Mikrofon, um ein anderes Mikrofon, die Sprache oder „Zum Aufnehmen halten“ zu wählen'],
+          ['Berechtigungen', 'macOS fragt beim ersten Mal nach dem Mikrofon'],
         ],
         steps: [
           'Klicke im Nachrichtenfeld auf das Mikrofon oder drücke Umschalt-Befehl-D.',
-          'Erlaube beim ersten Mal Mikrofon und Spracherkennung, wenn macOS fragt.',
-          'Sprich. Die Wörter erscheinen, während du redest.',
-          'Stoppe, und die Wörter landen im Nachrichtenfeld. Bearbeite sie, wenn du magst, und sende dann.',
+          'Wähle beim ersten Mal die Sprache, die du sprichst, und lade sie. Erlaube dann das Mikrofon, wenn macOS fragt.',
+          'Sprich. Die Wörter erscheinen im Nachrichtenfeld, während du redest, und du kannst gleichzeitig tippen.',
+          'Klicke zum Stoppen noch einmal auf das Mikrofon oder drücke den Zeilenschalter. Bearbeite die Wörter, wenn du magst, und sende dann.',
         ],
         faq: [
           {
             q: 'Wird meine Stimme an einen Server gesendet?',
-            a: 'Nein. Sprache wird auf deinem Mac erkannt, ohne Ausweichen auf einen Server. Kann dein Mac deine Sprache nicht auf dem Gerät erkennen, ist das Diktieren dafür nicht verfügbar.',
+            a: 'Nein. Sprache wird auf deinem Mac erkannt, ohne Ausweichen auf einen Server. Nur der Download der Sprache braucht einmal das Internet.',
+          },
+          {
+            q: 'In welchen Sprachen kann ich diktieren?',
+            a: 'In 95 Sprachen und Varianten. Deine änderst du unter Einstellungen ▸ Stimme, wo du Downloads auch löschen kannst. Für Tagalog und Haitianisch ist die Spracheingabe nicht verfügbar.',
           },
           {
             q: 'Wird eine Aufnahme aufbewahrt?',
@@ -739,7 +745,81 @@ export default {
           },
           {
             q: 'Das Diktieren startet nicht. Was soll ich prüfen?',
-            a: 'Prüfe in den Systemeinstellungen, ob Witlet Mikrofon und Spracherkennung verwenden darf. Das Nachrichtenfeld sagt, was davon ausgeschaltet ist, und kann die Systemeinstellungen öffnen.',
+            a: 'Prüfe, ob du unter Einstellungen ▸ Stimme eine gesprochene Sprache gewählt hast und ob Witlet in den Systemeinstellungen das Mikrofon verwenden darf. Ist das Mikrofon ausgeschaltet, sagt es das Nachrichtenfeld und kann die Systemeinstellungen öffnen.',
+          },
+        ],
+      },
+      'voice-mode': {
+        label: 'Sprachmodus',
+        metaTitle: 'Mit Offline-KI sprechen: Mac, iPhone und iPad — Witlet',
+        description:
+          'Sprich in Witlet freihändig mit einem KI-Modell. Es hört zu, antwortet laut und stoppt, wenn du dazwischenredest. Deine Stimme bleibt auf dem Gerät.',
+        title: 'Freihändig mit deinem Modell sprechen',
+        intro:
+          'Im Sprachmodus sprichst du mit dem Modell, statt zu tippen. Witlet hört zu, sendet das Gesagte, wenn du eine Pause machst, und liest die Antwort vor, während sie entsteht. Alles geschieht nur auf deinem Gerät.',
+        rows: [
+          ['Startet mit', 'Der Wellenform-Taste im Nachrichtenfeld oder Control-Befehl-V am Mac'],
+          ['Läuft auf', 'Mac, iPhone und iPad'],
+          ['Sprachen', '95 Sprachen und Varianten, jede wird einmal geladen (etwa 35 MB)'],
+          ['Unterbrechen', 'Sprich in die Antwort hinein, und sie stoppt'],
+          ['Aufbewahrt', 'Die Wörter, im Chat. Es wird keine Aufnahme aufbewahrt.'],
+          ['Einstellungen', 'Einstellungen ▸ Stimme: Sprache, Stimme und Sprechtempo'],
+        ],
+        steps: [
+          'Öffne einen Chat und drücke die Wellenform-Taste, oder wähle am Mac Chat ▸ Sprachchat starten.',
+          'Wähle beim ersten Mal die Sprache, die du sprichst, lade sie und erlaube das Mikrofon.',
+          'Sprich. Wenn du eine Pause machst, sendet Witlet das Gesagte und liest die Antwort vor.',
+          'Rede dazwischen, um zu unterbrechen. Am Ende steht das ganze Gespräch im Chat.',
+        ],
+        faq: [
+          {
+            q: 'Wird meine Stimme an einen Server gesendet?',
+            a: 'Nein. Sprache wird auf deinem Gerät in Text umgewandelt, und eine der Stimmen von Apple liest die Antwort auf deinem Gerät vor. Es wird keine Aufnahme aufbewahrt.',
+          },
+          {
+            q: 'Funktioniert der Sprachmodus offline?',
+            a: 'Ja, sobald ein Modell und deine Sprache geladen sind.',
+          },
+          {
+            q: 'Was, wenn ich nichts mehr sage?',
+            a: 'Nach etwa 30 Sekunden Stille pausiert Witlet und schaltet das Mikrofon aus. Starte wieder, wenn du so weit bist.',
+          },
+        ],
+      },
+      'iphone-ipad': {
+        label: 'iPhone und iPad',
+        metaTitle: 'Privater Offline-KI-Chat auf iPhone und iPad — Witlet',
+        description:
+          'Nutze mit Witlet ein KI-Modell auf deinem iPhone oder iPad. Chatte offline, sprich freihändig und frag zu Fotos, Scans und Dateien. Ohne Account.',
+        title: 'Witlet auf iPhone und iPad',
+        intro:
+          'Witlet führt KI-Modelle auf iPhone und iPad aus wie auf dem Mac. Die Einrichtung prüft das Gerät, empfiehlt Modelle, die in den Speicher passen, und lädt das gewählte. Danach funktioniert der Chat offline.',
+        rows: [
+          ['Benötigt', 'iOS oder iPadOS 17 oder neuer. Kann das Gerät kein Modell ausführen, sagt es die Einrichtung.'],
+          ['Chats', 'Wische auf dem iPhone über den Chat, um die Liste zu öffnen. Auf dem iPad kann sie neben dem Chat bleiben.'],
+          ['Anhängen', 'Fotos, neue Aufnahmen mit der Kamera, gescannte Dokumente und Dateien'],
+          ['Sprechen', 'Tippe zum Diktieren auf das Mikrofon, oder halte es und lass los, wenn du fertig bist'],
+          ['Nicht lesbar', 'Word-Dateien. Exportiere sie vorher als PDF.'],
+          ['Nur auf dem Mac', 'Bibliothek, Meetings, Quick Ask, Kurzbefehle und der lokale Server'],
+        ],
+        steps: [
+          'Lade Witlet auf deinem iPhone oder iPad aus dem App Store und öffne es.',
+          'Lass die Einrichtung das Gerät prüfen, und wähle dann, wobei du Hilfe möchtest.',
+          'Wähle ein empfohlenes Modell und lade es. Der Download läuft weiter, wenn du die App verlässt.',
+          'Chatte, diktiere oder starte einen Sprachchat. Das geht auch im Flugmodus.',
+        ],
+        faq: [
+          {
+            q: 'Werden meine Chats mit dem Mac synchronisiert?',
+            a: 'Nein. Chats bleiben auf dem Gerät, auf dem du sie geschrieben hast. Du kannst einen Chat selbst exportieren oder teilen.',
+          },
+          {
+            q: 'Welche Modelle laufen auf meinem iPhone?',
+            a: 'Das hängt davon ab, wie viel Speicher iOS Witlet erlaubt. Geräte mit 4 GB bekommen nur die kleinsten Modelle. Bei jedem Modell steht vor dem Download, wie gut es passt.',
+          },
+          {
+            q: 'Was passiert, wenn ich die App während einer Antwort verlasse?',
+            a: 'iOS stoppt das Modell im Hintergrund. Was schon geschrieben ist, bleibt erhalten, und du kannst die Antwort fortsetzen, wenn du zurückkommst.',
           },
         ],
       },
@@ -884,10 +964,11 @@ export default {
           ['Export', 'Markdown, PDF oder reiner Text oder „Notizen kopieren“'],
           ['Platzbedarf', 'Etwa 30 MB pro Stunde'],
           ['Löschen', 'Nur die Aufnahme oder das ganze Meeting'],
-          ['Berechtigungen', 'macOS fragt beim ersten Mal nach Mikrofon und Spracherkennung'],
+          ['Sprache', 'Vor dem Start gewählt, mit der Taste neben „Neue Aufnahme“. Jede wird einmal geladen.'],
+          ['Berechtigungen', 'macOS fragt beim ersten Mal nach dem Mikrofon'],
         ],
         steps: [
-          'Wähle Ablage ▸ Neue Aufnahme oder drücke Control-Befehl-R. Erlaube beim ersten Mal Mikrofon und Spracherkennung, wenn macOS fragt.',
+          'Wähle die Sprache des Meetings mit der Taste neben „Neue Aufnahme“. Wähle dann Ablage ▸ Neue Aufnahme oder drücke Control-Befehl-R, und erlaube das Mikrofon, wenn macOS beim ersten Mal fragt.',
           'Sprecht. Die Wörter erscheinen, während sie erkannt werden, und du kannst jederzeit pausieren.',
           'Drücke noch einmal Control-Befehl-R, um zu stoppen. Das Modell, das dein Chat verwendet, schreibt dann die Notizen.',
           'Klicke in den Notizen oder im Transkript auf eine Zeit, um die Aufnahme ab dort abzuspielen. Die Notizen können falsch sein: Prüfe sie und bearbeite, was nicht stimmt.',
@@ -904,7 +985,7 @@ export default {
           },
           {
             q: 'Wird die Aufnahme irgendwohin gesendet?',
-            a: 'Nein. Die Sprache wird auf deinem Mac erkannt, und die Notizen werden dort geschrieben. Wenn macOS für deine Sprache das Sprachmodell von Apple braucht, fragt Witlet vor diesem einmaligen Download.',
+            a: 'Nein. Die Sprache wird auf deinem Mac erkannt, und die Notizen werden dort geschrieben. Nur die Sprache, die du wählst, wird einmal geladen.',
           },
           {
             q: 'Was, wenn Witlet während der Aufnahme beendet wird?',

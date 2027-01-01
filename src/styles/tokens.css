@@ -1,6 +1,7 @@
 /* Design tokens, with the same roles as the app:
-   - accent (blue): actions, selection and progress, as the app's buttons are;
-   - fit (the app's brandTeal): what fits, what's private, what stays on the Mac;
+   - action (ink, or paper in dark mode): the main buttons, as the app's are;
+   - accent (the app's iris): links, selection, progress, and what's private or stays on the Mac;
+   - fit (green, as the app's Excellent fit): what fits, and the room to spare;
    - brand (cyan, blue, violet, from the icon): glows, the icon's tile and the waveform. Never text.
    Dark theme follows prefers-color-scheme. */
 
@@ -65,14 +66,18 @@
   --line: rgba(14, 16, 18, 0.1);
   --line-strong: rgba(14, 16, 18, 0.18);
 
-  --accent: #3454d8;
-  --accent-hover: #2843b8;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(52, 84, 216, 0.09);
-  --accent-line: rgba(52, 84, 216, 0.38);
+  --action: #0e1012;
+  --action-hover: #2b2f36;
+  --action-ink: #fbfbf9;
 
-  --fit: #0b7a63;
-  --fit-soft: rgba(11, 122, 99, 0.1);
+  --accent: #5b5bd6;
+  --accent-hover: #4747b8;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(91, 91, 214, 0.09);
+  --accent-line: rgba(91, 91, 214, 0.38);
+
+  --fit: #1a7a3c;
+  --fit-soft: rgba(26, 122, 60, 0.1);
 
   --brand-cyan: #8fe3f7;
   --brand-blue: #5b82f0;
@@ -91,7 +96,7 @@
   /* Memory-bar segments (Scene 4) */
   --seg-os: #a9afbe;
   --seg-apps: #d2d6e2;
-  --seg-model: #3454d8;
+  --seg-model: #5b5bd6;
 
   --danger: #b42318;
 
@@ -123,14 +128,18 @@
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.16);
 
-    --accent: #8fa8ff;
-    --accent-hover: #abbeff;
-    --accent-ink: #0a1238;
-    --accent-soft: rgba(143, 168, 255, 0.13);
-    --accent-line: rgba(143, 168, 255, 0.42);
+    --action: #fbfbf9;
+    --action-hover: #dcdee2;
+    --action-ink: #0e1012;
 
-    --fit: #3ccfa8;
-    --fit-soft: rgba(60, 207, 168, 0.12);
+    --accent: #b1a9ff;
+    --accent-hover: #c8c2ff;
+    --accent-ink: #14123a;
+    --accent-soft: rgba(177, 169, 255, 0.13);
+    --accent-line: rgba(177, 169, 255, 0.42);
+
+    --fit: #4cd07d;
+    --fit-soft: rgba(76, 208, 125, 0.12);
 
     --glow-1: rgba(70, 150, 220, 0.24);
     --glow-2: rgba(160, 84, 220, 0.24);
@@ -138,7 +147,7 @@
 
     --seg-os: #5c6480;
     --seg-apps: #363c56;
-    --seg-model: #8fa8ff;
+    --seg-model: #b1a9ff;
 
     --danger: #ff8a7a;
 
